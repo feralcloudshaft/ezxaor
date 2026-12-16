@@ -1,0 +1,75 @@
+{
+  "name": "@tradecanvas/vue",
+  "version": "2.0.52",
+  "type": "module",
+  "description": "Vue 3 component for TradeCanvas, the open-source chart library for trading apps: candlestick charts, indicators, drawing tools and a full trading UI, with reactive props and a template ref.",
+  "license": "MIT",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/bonguynvan"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bonguynvan/tradecanvas.git",
+    "directory": "packages/vue"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "trading",
+    "chart",
+    "vue",
+    "vue3",
+    "candlestick",
+    "canvas",
+    "technical-analysis",
+    "vue-component",
+    "trading-chart",
+    "candlestick-chart",
+    "charting-library",
+    "stock-chart",
+    "typescript",
+    "tradecanvas",
+    "financial-chart",
+    "crypto-chart",
+    "indicators",
+    "drawing-tools",
+    "tradingview-alternative",
+    "lightweight-charts-alternative",
+    "klinecharts-alternative",
+    "vue-chart"
+  ],
+  "homepage": "https://tradecanvas.dev/",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "clean": "rm -rf dist",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tradecanvas/chart": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.0"
+  }
+}

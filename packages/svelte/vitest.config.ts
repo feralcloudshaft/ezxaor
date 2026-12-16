@@ -1,0 +1,15 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+import { defineConfig } from 'vitest/config';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+
+export default defineConfig({
+  plugins: [svelte({ hot: false })],
+  test: {
+    environment: 'jsdom',
+    include: ['tests/**/*.test.ts'],
+  },
+  // Use Svelte's client (browser) build in tests so components mount.
+  resolve: {
+    conditions: ['browser'],
+  },
+});

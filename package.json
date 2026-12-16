@@ -1,0 +1,42 @@
+{
+  "name": "tradecanvas-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "description": "High-performance canvas trading chart library with built-in indicators, drawing tools, and real-time streaming. Zero runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm -r --parallel dev",
+    "clean": "pnpm -r clean",
+    "test": "pnpm --filter \"./packages/*\" run --if-present test",
+    "typecheck": "pnpm --filter \"./packages/*\" exec tsc --noEmit",
+    "docs:gen": "node scripts/gen-ai-docs.mjs",
+    "docs:check": "node scripts/gen-ai-docs.mjs --check && node scripts/check-skill-examples.mjs",
+    "test:scripts": "node --test scripts/redirects.test.mjs scripts/mcp-catalog.test.mjs scripts/readme-counts.test.mjs scripts/publish-packages.test.mjs scripts/release-version.test.mjs scripts/minify-raw-css.test.mjs evals/lib/evals.test.mjs evals/lib/probe.test.mjs",
+    "eval": "node evals/run.mjs",
+    "eval:check": "node evals/check.mjs",
+    "eval:regrade": "node evals/regrade.mjs",
+    "eval:probe": "node evals/probe.mjs",
+    "bench": "pnpm --filter @tradecanvas/core exec vitest bench --run",
+    "bench:render": "node scripts/bench-render.mjs",
+    "soak": "node scripts/soak.mjs",
+    "audit:scenes": "node scripts/audit-scenes.mjs",
+    "audit:finance": "node scripts/audit-finance.mjs",
+    "size": "node scripts/size-report.mjs",
+    "changeset": "changeset",
+    "changeset:version": "changeset version",
+    "changeset:publish": "pnpm build && node scripts/publish-packages.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.4",
+    "pkg-pr-new": "0.0.91",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.1",
+    "vite-plugin-dts": "^4.5.4"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.19"
+  }
+}

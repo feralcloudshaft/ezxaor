@@ -1,0 +1,2124 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+/* === The indicators dialog === */
+
+/* 610 wide, a Fibonacci number: the groups take 233 and the list 377 beside them (377 : 233 = phi).
+   A fixed height, so the dialog keeps still while a search shortens the list. */
+.tcw-modal.tcw-ip {
+  width: 610px;
+  height: min(610px, 86vh);
+  height: min(610px, 86dvh);
+  max-height: none;
+}
+
+/* A dialog's search is a band across it, under its title, with a rule beneath: no box, no ring when
+   focused. The caret and the dialog itself say where typing goes; a lit box around the one field a
+   search dialog has only shouted it. As tall as the field and its margins were, set in as the title. */
+.tcw-ip-search,
+.tcw-ss-search {
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-4);
+  flex: none;
+  height: calc(var(--tcw-control-h) + 2 * var(--tcw-space-4));
+  margin: 0;
+  padding: 0 var(--tcw-space-6);
+  border: none;
+  border-bottom: 1px solid var(--tcw-divider);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tcw-text-muted);
+  transition: color var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+/* Focused, only the magnifier takes the text's colour. */
+.tcw-ip-search:focus-within,
+.tcw-ss-search:focus-within {
+  color: var(--tcw-text);
+}
+
+/* The magnifier root phi of the typed text (19 at 15), as the close is of the title. */
+.tcw-ip-search svg,
+.tcw-ss-search svg {
+  flex: none;
+  width: calc(var(--tcw-font-size-lg) * 1.272);
+  height: calc(var(--tcw-font-size-lg) * 1.272);
+}
+
+.tcw-ip-search input,
+.tcw-ss-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--tcw-text);
+  font: inherit;
+  font-size: var(--tcw-font-size-lg);
+}
+
+/* In forced colours the muted and the text's colour may be one: the band keeps an outline there,
+   so the field is still found. */
+@media (forced-colors: active) {
+  .tcw-ip-search:focus-within,
+  .tcw-ss-search:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* The browser's clear button for a search field (bold, and blue in Chrome's light scheme) as the
+   icon set's close, in the muted text, the text's on hover. A mask, so it takes the colour. */
+.tcw-ip-search input::-webkit-search-cancel-button,
+.tcw-ss-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(var(--tcw-font-size-lg) * 1.272);
+  height: calc(var(--tcw-font-size-lg) * 1.272);
+  background: var(--tcw-text-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6L18 18M18 6L6 18' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6L18 18M18 6L6 18' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  cursor: pointer;
+}
+
+.tcw-ip-search input::-webkit-search-cancel-button:hover,
+.tcw-ss-search input::-webkit-search-cancel-button:hover {
+  background: var(--tcw-text);
+}
+
+.tcw-ip-search input::placeholder,
+.tcw-ss-search input::placeholder {
+  color: var(--tcw-text-muted);
+}
+
+.tcw-ip-body {
+  display: grid;
+  grid-template-columns: 233px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.tcw-ip-nav,
+.tcw-set-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--tcw-space-4) var(--tcw-space-3);
+  /* Logical sides: in Arabic, Hebrew or Persian the tabs sit on the right. */
+  border-inline-end: 1px solid var(--tcw-divider);
+  background: var(--tcw-bg-surface);
+  overflow-y: auto;
+  border-end-start-radius: var(--tcw-dialog-radius);
+}
+
+.tcw-ip-tab,
+.tcw-set-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-3);
+  flex: none;
+  height: var(--tcw-menu-item-h);
+  padding: 0 var(--tcw-space-4);
+  border: none;
+  border-radius: var(--tcw-menu-item-radius);
+  background: transparent;
+  color: var(--tcw-text-dim);
+  font: inherit;
+  font-size: var(--tcw-font-size);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--tcw-dur-fast) var(--tcw-ease), color var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+.tcw-ip-tab svg,
+.tcw-set-tab svg {
+  flex: none;
+}
+
+/* The kinds start below a gap: favourites and templates are yours, the rest the library's. */
+.tcw-ip-tab[data-view='all'] {
+  margin-top: var(--tcw-space-4);
+}
+
+.tcw-ip-tab:hover,
+.tcw-set-tab:hover {
+  background: var(--tcw-hover-bg);
+  color: var(--tcw-text);
+}
+
+.tcw-ip-tab.tcw-active,
+.tcw-set-tab.tcw-active {
+  background: var(--tcw-on-bg);
+  color: var(--tcw-on-fg);
+  font-weight: var(--tcw-weight-strong);
+}
+
+.tcw-ip-nav--searching .tcw-ip-tab.tcw-active {
+  background: transparent;
+  color: var(--tcw-text-dim);
+  font-weight: var(--tcw-weight);
+}
+
+.tcw-ip-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--tcw-space-4) var(--tcw-space-5);
+}
+
+/* Each kind's name stays at the top while its indicators scroll under it. */
+.tcw-ip-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--tcw-space-5) var(--tcw-space-4) var(--tcw-space-2);
+  background: var(--tcw-bg-elevated);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  font-weight: var(--tcw-weight-strong);
+  text-transform: var(--tcw-label-case);
+  letter-spacing: var(--tcw-label-tracking);
+}
+
+.tcw-ip-list > :first-child:not(.tcw-ip-heading) {
+  margin-top: var(--tcw-space-4);
+}
+
+.tcw-ip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-1);
+  border-radius: var(--tcw-menu-item-radius);
+  transition: background var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+.tcw-ip-row:hover {
+  background: var(--tcw-hover-bg);
+}
+
+.tcw-ip-add {
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-3);
+  flex: 1;
+  min-width: 0;
+  height: var(--tcw-menu-item-h);
+  padding: 0 var(--tcw-space-4);
+  border: none;
+  border-radius: var(--tcw-menu-item-radius);
+  background: transparent;
+  color: var(--tcw-text);
+  font: inherit;
+  font-size: var(--tcw-font-size);
+  text-align: start;
+  cursor: pointer;
+}
+
+.tcw-ip-add:focus-visible,
+.tcw-ip-aside:focus-visible,
+.tcw-ip-tab:focus-visible,
+.tcw-set-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--tcw-ring);
+}
+
+.tcw-ip-add svg {
+  flex: none;
+  color: var(--tcw-text-muted);
+}
+
+.tcw-ip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tcw-ip-short {
+  flex: none;
+  color: var(--tcw-text-muted);
+  font-family: var(--tcw-font-mono);
+  font-size: var(--tcw-font-size-xs);
+}
+
+/* Where it draws, quietly at the row's end. */
+.tcw-ip-kind {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  text-transform: var(--tcw-label-case);
+  letter-spacing: var(--tcw-label-tracking);
+}
+
+/* How many are on the chart: ink on its wash, the figures in a column. */
+.tcw-ip-count {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tcw-space-6);
+  height: var(--tcw-space-6);
+  padding: 0 var(--tcw-space-2);
+  border-radius: var(--tcw-tag-radius);
+  background: var(--tcw-accent-soft);
+  color: var(--tcw-accent);
+  font-family: var(--tcw-font-mono);
+  font-size: var(--tcw-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcw-ip-aside {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tcw-control-h-sm);
+  height: var(--tcw-control-h-sm);
+  border: none;
+  border-radius: var(--tcw-menu-item-radius);
+  background: transparent;
+  color: var(--tcw-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--tcw-dur-fast) var(--tcw-ease), color var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+/* Shown on the row in hand; always for a starred one, filled in ink; always on a touch screen. */
+.tcw-ip-row:hover .tcw-ip-aside,
+.tcw-ip-row:focus-within .tcw-ip-aside,
+.tcw-ip-star[aria-pressed='true'] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .tcw-ip-aside {
+    opacity: 1;
+  }
+}
+
+.tcw-ip-aside:hover {
+  color: var(--tcw-text);
+  background: var(--tcw-hover-bg);
+}
+
+.tcw-ip-star[aria-pressed='true'] {
+  color: var(--tcw-accent);
+}
+
+.tcw-ip-star[aria-pressed='true'] svg path {
+  fill: currentColor;
+}
+
+.tcw-ip-remove:hover {
+  color: var(--tcw-red);
+}
+
+.tcw-ip-save {
+  flex: none;
+  width: 100%;
+  color: var(--tcw-accent);
+  font-weight: var(--tcw-weight-strong);
+}
+
+.tcw-ip-save svg {
+  color: currentColor;
+}
+
+.tcw-ip-save:hover {
+  background: var(--tcw-accent-soft);
+}
+
+.tcw-ip-empty {
+  max-width: 34ch;
+  padding: var(--tcw-space-6) var(--tcw-space-4);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Heard by a screen reader, not seen. */
+.tcw-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A phone: the dialog is the widget's sheet, as tall as a sheet goes, and the groups a row of chips. */
+@media (max-width: 640px) {
+  .tcw-modal.tcw-ip {
+    /* Above the on-screen keyboard: the sheet's top stays on the screen. */
+    height: calc(92vh - var(--tcw-keyboard-inset, 0px));
+    height: calc(92dvh - var(--tcw-keyboard-inset, 0px));
+  }
+
+  .tcw-ip-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .tcw-ip-nav,
+  .tcw-set-nav {
+    flex-direction: row;
+    gap: var(--tcw-space-2);
+    padding: var(--tcw-space-3) var(--tcw-space-4);
+    border-inline-end: none;
+    border-bottom: 1px solid var(--tcw-divider);
+    border-radius: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .tcw-ip-tab[data-view='all'] {
+    margin-top: 0;
+    margin-inline-start: var(--tcw-space-4);
+  }
+
+  .tcw-ip-tab,
+  .tcw-set-tab {
+    /* A finger's size, as the dialogs' other tabs on a phone. */
+    min-height: 40px;
+    border: var(--tcw-border-w) solid var(--tcw-border);
+  }
+
+
+  .tcw-ip-list {
+    padding-inline: var(--tcw-space-3);
+  }
+}
+
+/* === The indicator settings, and a drawing's === */
+
+/* One half step of phi under the indicators dialog: 610 / sqrt(phi) = 480. */
+@media (min-width: 641px) {
+  .tcw-modal.tcw-modal-narrow.tcw-indi,
+  .tcw-modal.tcw-modal-narrow.tcw-drawing-settings {
+    width: 480px;
+    max-width: 92vw;
+  }
+}
+
+/* A line, or a kind of interval: ticked where it shows, its name, then what sets it. */
+.tcw-indi-plot-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tcw-space-4);
+  min-width: 0;
+  cursor: pointer;
+}
+
+.tcw-indi-plot-name .tcw-settings-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Unticked, its name steps back. */
+.tcw-indi-plot-name:has(input:not(:checked)) .tcw-settings-label {
+  color: var(--tcw-text-muted);
+}
+
+.tcw-indi-plot-controls,
+.tcw-indi-range {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tcw-space-3);
+  flex: none;
+}
+
+/* A box ticked beside other controls in a row (bold, italics, a text box's background). */
+.tcw-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tcw-space-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tcw-indi-plot-controls .tcw-indi-select {
+  width: 104px;
+}
+
+/* A mark's shape names run longer than a dash's; its size is a few characters. */
+.tcw-indi-plot-controls .tcw-indi-select[data-role='mark-shape'] {
+  width: 128px;
+}
+
+.tcw-indi-plot-controls .tcw-indi-select[data-role='mark-size'] {
+  width: 84px;
+}
+
+.tcw-indi-range {
+  color: var(--tcw-text-muted);
+}
+
+.tcw-indi-range .tcw-indi-input {
+  width: 68px;
+  text-align: end;
+}
+
+.tcw-indi-range .tcw-indi-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Defaults on the left; Cancel and Ok on the right, one height for all three. */
+.tcw-indi .tcw-modal-footer,
+.tcw-set .tcw-modal-footer,
+.tcw-drawing-settings .tcw-modal-footer {
+  gap: var(--tcw-space-4);
+}
+
+.tcw-footer-end {
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-4);
+}
+
+.tcw-indi .tcw-modal-footer button,
+.tcw-set .tcw-modal-footer button,
+.tcw-drawing-settings .tcw-modal-footer button {
+  height: var(--tcw-menu-item-h);
+  padding-block: 0;
+}
+
+.tcw-footer-menu,
+.tcw-footer-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tcw-space-2);
+  padding-inline: var(--tcw-space-5);
+  border: var(--tcw-border-w) solid var(--tcw-border);
+  border-radius: var(--tcw-control-radius);
+  background: transparent;
+  color: var(--tcw-text-dim);
+  font: inherit;
+  font-size: var(--tcw-font-size);
+  cursor: pointer;
+  transition: background var(--tcw-dur-fast) var(--tcw-ease), color var(--tcw-dur-fast) var(--tcw-ease), border-color var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+.tcw-footer-cancel {
+  border-color: var(--tcw-border-strong);
+  color: var(--tcw-text);
+}
+
+.tcw-footer-menu:hover,
+.tcw-footer-menu[aria-expanded='true'],
+.tcw-footer-cancel:hover {
+  background: var(--tcw-hover-bg);
+  color: var(--tcw-text);
+}
+
+.tcw-footer-menu:focus-visible,
+.tcw-footer-cancel:focus-visible,
+.tcw-indi .tcw-done-btn:focus-visible,
+.tcw-set .tcw-done-btn:focus-visible,
+.tcw-drawing-settings .tcw-done-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--tcw-ring);
+}
+
+/* A drawing's switches: the box, then its name, a list without rules between. */
+.tcw-check-row {
+  justify-content: flex-start;
+  gap: var(--tcw-space-4);
+  padding-block: var(--tcw-space-3);
+  cursor: pointer;
+}
+
+.tcw-settings-row + .tcw-check-row,
+.tcw-check-row + .tcw-settings-row {
+  border-top: 0;
+}
+
+/* A point: its name, then its price, date and time in columns; on a phone the price over the date and time. */
+.tcw-draw-point {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--tcw-space-4);
+}
+
+.tcw-draw-point > .tcw-settings-label {
+  white-space: nowrap;
+}
+
+.tcw-draw-point .tcw-indi-plot-controls {
+  display: contents;
+}
+
+.tcw-draw-point input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.tcw-draw-point input[type='number'] {
+  text-align: end;
+}
+
+@media (max-width: 640px) {
+  .tcw-draw-point {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .tcw-draw-point > .tcw-settings-label {
+    grid-row: span 2;
+  }
+
+  .tcw-draw-point input[type='number'] {
+    grid-column: span 2;
+  }
+}
+
+.tcw-drawing-settings .tcw-indi-plot-controls input[type='number']:not(.tcw-draw-point *) {
+  width: 68px;
+  text-align: end;
+}
+
+/* The unit after a number (the fill's opacity in %). */
+.tcw-unit {
+  margin-inline-start: calc(-1 * var(--tcw-space-2));
+  color: var(--tcw-text-muted);
+}
+
+/* === The chart settings === */
+
+/* 776 x 610: half a step of phi wider than the indicators dialog (610 x sqrt(phi) = 776), as tall as it,
+   so the dialog is a sqrt(phi) rectangle. The tabs take 233 down the side, as the indicator groups do. */
+.tcw-modal.tcw-set {
+  width: 776px;
+  max-width: 94vw;
+  height: min(610px, 86vh);
+  height: min(610px, 86dvh);
+  max-height: none;
+}
+
+.tcw-set-body {
+  display: grid;
+  grid-template-columns: 233px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.tcw-set-panel {
+  min-width: 0;
+}
+
+/* A phone: the widget's sheet across the screen, the tabs a row of chips over the settings. After the rules above, which it overrides. */
+@media (max-width: 640px) {
+  .tcw-modal.tcw-set {
+    width: 100vw;
+    max-width: 100vw;
+    /* Above the on-screen keyboard: the sheet's top stays on the screen. */
+    height: calc(92vh - var(--tcw-keyboard-inset, 0px));
+    height: calc(92dvh - var(--tcw-keyboard-inset, 0px));
+  }
+
+  .tcw-set-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+/* === The symbol search, and the same dialog comparing === */
+
+/* As still as the indicators dialog: a fixed height while a search shortens the list. As wide as it,
+   610, up to a screen 1597 wide; past that a phi share of the screen (1 / phi^2), up to 987, the next
+   Fibonacci number: about 733 at 1920, 978 at 2560, room for ids with a venue before the ticker. */
+.tcw-modal.tcw-ss {
+  width: min(987px, max(610px, 38.2vw));
+  height: min(610px, 86vh);
+  height: min(610px, 86dvh);
+  max-height: none;
+}
+
+/* Comparing: how the next symbol goes on the chart, under the search. */
+.tcw-ss-way {
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-4);
+  flex: none;
+  margin: 0 var(--tcw-space-6) var(--tcw-space-4);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-sm);
+}
+
+.tcw-ss-way > span {
+  flex: none;
+}
+
+.tcw-root .tcw-ss-way-select {
+  flex: 1;
+  min-width: 0;
+  height: var(--tcw-control-h);
+  padding-block: 0;
+}
+
+/* The heads' height, which the rows scroll in below; the room after a symbol before its name. */
+.tcw-modal.tcw-ss {
+  --tcw-ss-head-h: var(--tcw-control-h);
+  --tcw-ss-name-gap: var(--tcw-space-4);
+}
+
+[dir='rtl'] .tcw-ss-symbol {
+  padding-right: 0;
+  padding-left: var(--tcw-ss-name-gap);
+}
+
+/* Over the list: the kinds the rows come in, and their exchanges once there are two. The exchanges sit
+   on the tabs' first line when the tabs wrap, not between their lines. */
+.tcw-ss-filters {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--tcw-space-4);
+  flex: none;
+  margin: 0 var(--tcw-space-6) var(--tcw-space-4);
+}
+
+/* The row right under the search's band (the filters, or the compare's way) stands off its rule as
+   it stands off the list: the tabs' and the exchanges' borders never sit on the rule. */
+.tcw-ss-search + .tcw-ss-filters,
+.tcw-ss-search + .tcw-ss-way {
+  margin-top: var(--tcw-space-4);
+}
+
+/* The kinds as tabs (All, stock, crypto…), showing the one picked as the look shows a choice. */
+.tcw-ss-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+  gap: var(--tcw-space-2);
+}
+
+/* Where they scroll in one line, the tabs fade out at an end with more past it, so a tab cut there
+   reads as more to scroll to. A mask: only its alpha counts, so what shows is drawn in the text's
+   colour, which is opaque, and what fades goes to transparent. */
+.tcw-ss-kinds[data-more] {
+  --tcw-ss-shown: currentColor;
+  --tcw-ss-fade-start: var(--tcw-ss-shown);
+  --tcw-ss-fade-end: var(--tcw-ss-shown);
+  -webkit-mask-image: linear-gradient(to right, var(--tcw-ss-fade-start), var(--tcw-ss-shown) var(--tcw-space-6), var(--tcw-ss-shown) calc(100% - var(--tcw-space-6)), var(--tcw-ss-fade-end));
+  mask-image: linear-gradient(to right, var(--tcw-ss-fade-start), var(--tcw-ss-shown) var(--tcw-space-6), var(--tcw-ss-shown) calc(100% - var(--tcw-space-6)), var(--tcw-ss-fade-end));
+}
+
+[dir='rtl'] .tcw-ss-kinds[data-more] {
+  -webkit-mask-image: linear-gradient(to left, var(--tcw-ss-fade-start), var(--tcw-ss-shown) var(--tcw-space-6), var(--tcw-ss-shown) calc(100% - var(--tcw-space-6)), var(--tcw-ss-fade-end));
+  mask-image: linear-gradient(to left, var(--tcw-ss-fade-start), var(--tcw-ss-shown) var(--tcw-space-6), var(--tcw-ss-shown) calc(100% - var(--tcw-space-6)), var(--tcw-ss-fade-end));
+}
+
+.tcw-ss-kinds[data-more~='start'] {
+  --tcw-ss-fade-start: transparent;
+}
+
+.tcw-ss-kinds[data-more~='end'] {
+  --tcw-ss-fade-end: transparent;
+}
+
+.tcw-ss-type {
+  flex: none;
+  height: var(--tcw-control-h);
+  padding: 0 var(--tcw-space-5);
+  border: none;
+  border-radius: var(--tcw-tab-radius);
+  background: transparent;
+  color: var(--tcw-text-muted);
+  font: inherit;
+  font-size: var(--tcw-font-size-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--tcw-dur-fast) var(--tcw-ease), color var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+/* A feed's words as it wrote them ("Cổ phiếu" stays so), only the first letter raised. */
+.tcw-ss-type::first-letter {
+  text-transform: uppercase;
+}
+
+.tcw-ss-type:hover {
+  background: var(--tcw-tab-hover);
+  color: var(--tcw-text);
+}
+
+.tcw-ss-type[aria-pressed='true'] {
+  background: var(--tcw-tab-on-bg);
+  color: var(--tcw-tab-on-fg);
+  box-shadow: inset 0 calc(-1 * var(--tcw-tab-line)) 0 var(--tcw-accent);
+  font-weight: var(--tcw-weight-strong);
+}
+
+.tcw-ss-type:focus-visible,
+.tcw-ss-remove:focus-visible {
+  outline: none;
+  box-shadow: var(--tcw-ring);
+}
+
+/* The exchanges at the end of the row, as wide as the longest up to 144. */
+.tcw-root .tcw-ss-exchange-filter {
+  flex: none;
+  width: auto;
+  max-width: 144px;
+  height: var(--tcw-control-h);
+  margin-inline-start: auto;
+  padding-block: 0;
+  font-size: var(--tcw-font-size-sm);
+}
+
+/* What scrolls is one grid, and the heads, the list and each row are its subgrids, so a column is
+   as wide in every row: the badge, the symbol up to a quarter of the list (144 at 610, 233 in a wide
+   dialog, the next Fibonacci number), the name the rest, the kind up to 89, the exchange up to 144
+   ('XYZ · HYPERLIQUID' whole), with quotes the last price up to 144 and the day's change up to 89
+   (a feed's huge figure is cut, not let to push the name out), then the check. An empty cell keeps
+   its column. */
+.tcw-ss-results {
+  display: grid;
+  grid-template-columns: max-content fit-content(clamp(144px, 25%, 233px)) minmax(0, 1fr) fit-content(89px) fit-content(144px) auto;
+  align-content: start;
+  column-gap: var(--tcw-space-4);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A row the arrows reach scrolls in below the heads, not under them. */
+  scroll-padding-block-start: calc(var(--tcw-ss-head-h) + var(--tcw-space-2));
+  padding: 0 var(--tcw-space-4) var(--tcw-space-5);
+}
+
+.tcw-ss-results.tcw-ss--quoted {
+  grid-template-columns: max-content fit-content(clamp(144px, 25%, 233px)) minmax(0, 1fr) fit-content(89px) fit-content(144px) fit-content(144px) fit-content(89px) auto;
+}
+
+/* Comparing, under a heading of its own as well. */
+.tcw-ss--compare .tcw-ss-results {
+  scroll-padding-block-start: calc(var(--tcw-ss-head-h) + var(--tcw-space-5) + var(--tcw-space-2) + var(--tcw-font-size-xs) * 1.5);
+}
+
+.tcw-ss-results > * {
+  grid-column: 1 / -1;
+}
+
+.tcw-ss-columns,
+.tcw-ss-list,
+.tcw-ss-added,
+.tcw-ss-row,
+.tcw-ss-added-row {
+  display: grid;
+  grid-column: 1 / -1;
+  /* Where subgrids aren't drawn: fixed columns, the rest sized row by row. */
+  grid-template-columns: var(--tcw-control-h-sm) 89px minmax(0, 1fr) auto auto auto;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: inherit;
+}
+
+.tcw-ss--quoted :is(.tcw-ss-columns, .tcw-ss-list, .tcw-ss-added, .tcw-ss-row, .tcw-ss-added-row) {
+  grid-template-columns: var(--tcw-control-h-sm) 89px minmax(0, 1fr) auto auto auto auto auto;
+  grid-template-columns: subgrid;
+}
+
+/* The heads stay at the top while the rows scroll under them. */
+.tcw-ss-columns {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--tcw-ss-head-h);
+  margin-bottom: var(--tcw-space-2);
+  padding: 0 var(--tcw-space-4);
+  background: var(--tcw-bg-elevated);
+  box-shadow: 0 1px 0 var(--tcw-divider);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  font-weight: var(--tcw-weight-strong);
+  text-transform: var(--tcw-label-case);
+  letter-spacing: var(--tcw-label-tracking);
+  white-space: nowrap;
+}
+
+.tcw-ss-head {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tcw-ss-head:nth-child(1) { grid-column: 1; }
+.tcw-ss-head:nth-child(2) { grid-column: 2; }
+.tcw-ss-head:nth-child(3) { grid-column: 3; }
+.tcw-ss-head:nth-child(4) { grid-column: 4; justify-self: end; }
+.tcw-ss-head:nth-child(5) { grid-column: 5; justify-self: end; }
+.tcw-ss-head:nth-child(6) { grid-column: 6; justify-self: end; }
+.tcw-ss-head:nth-child(7) { grid-column: 7; justify-self: end; }
+
+.tcw-ss-row {
+  min-height: var(--tcw-menu-item-h);
+  padding: 0 var(--tcw-space-4);
+  border-radius: var(--tcw-menu-item-radius);
+  cursor: pointer;
+  transition: background var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+.tcw-ss-row.tcw-selected {
+  background: var(--tcw-hover-bg);
+}
+
+/* The logo, or the ticker's first letter on a tint of its kind's colour, cornered as the look's tags. */
+.tcw-ss-badge {
+  --tcw-ss-kind: var(--tcw-text-dim);
+  grid-column: 1;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tcw-control-h-sm);
+  height: var(--tcw-control-h-sm);
+  overflow: hidden;
+  border-radius: var(--tcw-tag-radius);
+  background: color-mix(in srgb, var(--tcw-ss-kind) 16%, transparent);
+  color: var(--tcw-ss-kind);
+  font-size: var(--tcw-font-size-glyph);
+  font-weight: var(--tcw-weight-strong);
+  line-height: 1;
+}
+
+.tcw-ss-badge[data-kind='1'] { --tcw-ss-kind: var(--tcw-kind-1); }
+.tcw-ss-badge[data-kind='2'] { --tcw-ss-kind: var(--tcw-kind-2); }
+.tcw-ss-badge[data-kind='3'] { --tcw-ss-kind: var(--tcw-kind-3); }
+.tcw-ss-badge[data-kind='4'] { --tcw-ss-kind: var(--tcw-kind-4); }
+.tcw-ss-badge[data-kind='5'] { --tcw-ss-kind: var(--tcw-kind-5); }
+
+/* A logo is a coin: round, on a light disc on the dark look, where a logo drawn dark on nothing (XRP,
+   NEAR, APT) faded into the row. The light look shows it as it is. The watchlist's are drawn alike. */
+img.tcw-ss-badge {
+  background: var(--tcw-text);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+[data-tcw-theme='light'] img.tcw-ss-badge {
+  background: transparent;
+}
+
+/* The figures of a ticker, in the mono face, left to right in any widget, at the start of its column;
+   the chart's own in ink. Padding on the name's side, counted in the column, keeps the longest id a
+   gap twice the columns' from the name ("BINANCE:BTCUSDT" ran into "BTC perpetual"). The cell is
+   left to right itself, so the side is named, not its end. */
+.tcw-ss-symbol {
+  grid-column: 2;
+  display: flex;
+  justify-self: start;
+  max-width: 100%;
+  min-width: 0;
+  padding-right: var(--tcw-ss-name-gap);
+  overflow: hidden;
+  color: var(--tcw-text);
+  font-family: var(--tcw-font-mono);
+  font-weight: var(--tcw-weight-strong);
+  white-space: nowrap;
+}
+
+/* The ticker alone (a venue before it is the exchange column's): cut only when it is wider than its column. */
+.tcw-ss-ticker {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tcw-ss-row.tcw-current .tcw-ss-symbol {
+  color: var(--tcw-accent);
+}
+
+.tcw-ss-symbol mark {
+  background: transparent;
+  color: var(--tcw-accent);
+}
+
+.tcw-ss-desc-cell {
+  grid-column: 3;
+  min-width: 0;
+}
+
+/* As wide as its words, at the start of the column, whichever way they run. */
+.tcw-ss-desc {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--tcw-text-dim);
+  font-size: var(--tcw-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The kind as the feed wrote it, and the exchange, each at the end of its column. */
+.tcw-ss-kind,
+.tcw-ss-exchange {
+  justify-self: end;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--tcw-font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tcw-ss-kind {
+  grid-column: 4;
+  color: var(--tcw-text-muted);
+}
+
+.tcw-ss-exchange {
+  grid-column: 5;
+  color: var(--tcw-text-dim);
+  font-weight: var(--tcw-weight-strong);
+  text-transform: var(--tcw-label-case);
+  letter-spacing: var(--tcw-label-tracking);
+}
+
+/* The last price and the day's change, figures in the mono face at the end of their columns; the
+   change in the up or down colour by its sign. */
+.tcw-ss-last,
+.tcw-ss-chg {
+  justify-self: end;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--tcw-font-mono);
+  font-size: var(--tcw-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tcw-ss-last {
+  grid-column: 6;
+  color: var(--tcw-text);
+}
+
+.tcw-ss-chg {
+  grid-column: 7;
+  color: var(--tcw-text-muted);
+}
+
+.tcw-ss-chg[data-tone='up'] { color: var(--tcw-green); }
+.tcw-ss-chg[data-tone='down'] { color: var(--tcw-red); }
+
+/* The chart's symbol, or one on it already: a check in the last column. */
+.tcw-ss-check {
+  grid-column: -2;
+  display: inline-grid;
+  place-items: center;
+  color: var(--tcw-accent);
+}
+
+.tcw-ss-heading[hidden] {
+  display: none;
+}
+
+/* "On the chart" and "Symbols", under the heads while their rows scroll. */
+.tcw-ss-heading {
+  position: sticky;
+  top: var(--tcw-ss-head-h);
+  z-index: 1;
+  padding: var(--tcw-space-5) var(--tcw-space-4) var(--tcw-space-2);
+  background: var(--tcw-bg-elevated);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  font-weight: var(--tcw-weight-strong);
+  text-transform: var(--tcw-label-case);
+  letter-spacing: var(--tcw-label-tracking);
+}
+
+.tcw-ss-added-row {
+  min-height: var(--tcw-menu-item-h);
+  padding: 0 var(--tcw-space-4);
+  border-radius: var(--tcw-menu-item-radius);
+}
+
+.tcw-ss-added-row:hover {
+  background: var(--tcw-hover-bg);
+}
+
+/* How it is compared, across the name, kind and exchange; the line's colour, where it has one of its own, where the badges are. */
+.tcw-ss-way-cell {
+  grid-column: 3 / -2;
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-4);
+  min-width: 0;
+}
+
+.tcw-ss-swatch {
+  grid-column: 1;
+  justify-self: center;
+  width: var(--tcw-space-4);
+  height: var(--tcw-space-4);
+  border-radius: var(--tcw-radius-sm);
+}
+
+.tcw-ss-way-label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--tcw-text-dim);
+  font-size: var(--tcw-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tcw-ss-remove {
+  grid-column: -2;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tcw-control-h);
+  height: var(--tcw-control-h);
+  border: none;
+  border-radius: var(--tcw-menu-item-radius);
+  background: transparent;
+  color: var(--tcw-text-muted);
+  cursor: pointer;
+}
+
+.tcw-ss-remove:hover {
+  background: var(--tcw-hover-bg);
+  color: var(--tcw-red);
+}
+
+.tcw-ss-empty {
+  max-width: 44ch;
+  padding: var(--tcw-space-6) var(--tcw-space-4);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Under a list cut short: how many more match, for typing to narrow. */
+.tcw-ss-more {
+  padding: var(--tcw-space-4);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  line-height: 1.5;
+}
+
+/* The way the dialog opens too: a letter typed on the chart. */
+.tcw-ss-foot {
+  flex: none;
+  padding: var(--tcw-space-5) var(--tcw-space-6);
+  border-top: 1px solid var(--tcw-divider);
+  border-radius: 0 0 var(--tcw-dialog-radius) var(--tcw-dialog-radius);
+  background: var(--tcw-bg-surface);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  text-align: center;
+}
+
+/* === Go to === */
+
+/* 377: the step of phi under the search dialogs. */
+@media (min-width: 641px) {
+  .tcw-modal.tcw-goto {
+    width: 377px;
+  }
+}
+
+.tcw-goto-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.tcw-goto-fields {
+  display: grid;
+  gap: var(--tcw-space-5);
+  padding: var(--tcw-space-6) var(--tcw-space-6) var(--tcw-space-4);
+}
+
+/* The date takes the room; the time 144 beside it; a range's end named above its two. */
+.tcw-goto-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 144px;
+  gap: var(--tcw-space-3) var(--tcw-space-4);
+  align-items: center;
+}
+
+.tcw-goto-label {
+  grid-column: 1 / -1;
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  font-weight: var(--tcw-weight-strong);
+  text-transform: var(--tcw-label-case);
+  letter-spacing: var(--tcw-label-tracking);
+}
+
+.tcw-root .tcw-goto-input {
+  width: 100%;
+  min-width: 0;
+  height: var(--tcw-control-h);
+  box-sizing: border-box;
+  padding: 0 var(--tcw-space-4);
+  font-size: var(--tcw-font-size);
+  font-variant-numeric: tabular-nums;
+}
+
+/* No time on daily bars: the date across the row. */
+.tcw-goto-input[type='date']:last-child {
+  grid-column: 1 / -1;
+}
+
+/* The month under the fields, part of the dialog: no card of its own. */
+.tcw-calendar.tcw-goto-calendar {
+  position: static;
+  width: auto;
+  padding: var(--tcw-space-4) var(--tcw-space-6) var(--tcw-space-5);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+}
+
+.tcw-goto-calendar .tcw-calendar-day {
+  height: 34px;
+}
+
+/* In a viewport too short for the month, the form scrolls: its parts keep their height, and
+   the buttons stay at its foot, over what scrolls under them. */
+.tcw-goto-form > * {
+  flex-shrink: 0;
+}
+
+.tcw-goto .tcw-modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: auto;
+  justify-content: flex-end;
+  gap: var(--tcw-space-4);
+}
+
+.tcw-goto .tcw-modal-footer button {
+  height: var(--tcw-menu-item-h);
+  padding-block: 0;
+}
+
+.tcw-goto .tcw-done-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--tcw-ring);
+}
+
+/* A phone: both are the widget's sheet; the search as tall as a sheet goes, its symbols up to 89
+   wide. The kind's column goes (the badge's colour still tells it), the exchange goes under the
+   ticker, the change under the price, the tabs scroll in one line, and a row is a finger's height. */
+@media (max-width: 640px) {
+  .tcw-modal.tcw-ss {
+    /* Above the on-screen keyboard: the sheet's top stays on the screen. */
+    height: calc(92vh - var(--tcw-keyboard-inset, 0px));
+    height: calc(92dvh - var(--tcw-keyboard-inset, 0px));
+    /* The column's room goes to the ticker; the columns' own gap is enough here. */
+    --tcw-ss-name-gap: 0px;
+  }
+
+  .tcw-ss-way,
+  .tcw-ss-filters {
+    margin-inline: var(--tcw-space-4);
+  }
+
+  /* The kinds have the row to themselves, the exchanges' list under them: side by side, the tabs
+     faded out by the list and read as cut off under it. */
+  .tcw-ss-filters {
+    flex-wrap: wrap;
+    row-gap: var(--tcw-space-3);
+  }
+
+  .tcw-ss-kinds {
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tcw-ss-kinds::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The ticker is the row's key: its column as wide as the widest ticker or exchange under it, up
+     to 144 or 38.2% of the row, and the name gives way first; with quotes, a column as wide as the
+     widest price. */
+  .tcw-ss-results {
+    grid-template-columns: max-content fit-content(min(144px, 38.2%)) minmax(0, 1fr) auto;
+  }
+
+  .tcw-ss-results.tcw-ss--quoted {
+    grid-template-columns: max-content fit-content(min(144px, 38.2%)) minmax(0, 1fr) fit-content(89px) auto;
+  }
+
+  .tcw-ss-columns,
+  .tcw-ss-list,
+  .tcw-ss-added,
+  .tcw-ss-row,
+  .tcw-ss-added-row {
+    grid-template-columns: var(--tcw-control-h-sm) 89px minmax(0, 1fr) auto;
+    grid-template-columns: subgrid;
+  }
+
+  .tcw-ss--quoted :is(.tcw-ss-columns, .tcw-ss-list, .tcw-ss-added, .tcw-ss-row, .tcw-ss-added-row) {
+    grid-template-columns: var(--tcw-control-h-sm) 89px minmax(0, 1fr) auto auto;
+    grid-template-columns: subgrid;
+  }
+
+  /* The kind, and the heads of what goes under another cell. */
+  .tcw-ss-kind,
+  .tcw-ss-head:nth-child(4),
+  .tcw-ss-head:nth-child(5),
+  .tcw-ss-head:nth-child(7) {
+    display: none;
+  }
+
+  .tcw-ss-head:nth-child(6) {
+    grid-column: 4;
+  }
+
+  /* Two lines a row: the ticker over its exchange, the price over its change, the rest across both.
+     Two venues may list the same ticker, so the exchange is what tells their rows apart: it has the
+     ticker's column to itself, not a narrow one of its own. */
+  .tcw-ss-row {
+    align-content: center;
+  }
+
+  .tcw-ss-badge,
+  .tcw-ss-desc-cell,
+  .tcw-ss-check {
+    grid-row: 1 / span 2;
+  }
+
+  .tcw-ss-symbol,
+  .tcw-ss-last {
+    grid-row: 1;
+  }
+
+  .tcw-ss-exchange {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .tcw-ss-last,
+  .tcw-ss-chg {
+    grid-column: 4;
+  }
+
+  .tcw-ss-chg {
+    grid-row: 2;
+    font-size: var(--tcw-font-size-xs);
+  }
+
+  .tcw-ss-row,
+  .tcw-ss-added-row {
+    min-height: 44px;
+  }
+}
+
+/* Without a keyboard there are no letters to type on the chart. */
+@media (hover: none) and (pointer: coarse) {
+  .tcw-ss-foot {
+    display: none;
+  }
+}
+
+/* === The shortcut sheet === */
+
+/* As wide and as still as the indicators dialog: 610, a fixed height while a search shortens the list. */
+.tcw-modal.tcw-hotkey-sheet {
+  width: 610px;
+  height: min(610px, 86vh);
+  height: min(610px, 86dvh);
+  max-height: none;
+}
+
+.tcw-hotkey-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--tcw-space-6) var(--tcw-space-5);
+}
+
+/* Two columns as tall as their groups, inside the box that scrolls: on the box itself, of a fixed
+   height, the groups past its foot went into columns to the side, out of reach. */
+.tcw-hotkey-columns {
+  columns: 2;
+  column-gap: var(--tcw-space-7);
+}
+
+/* A group keeps together in its column, its name above its rows. */
+.tcw-hotkey-group {
+  break-inside: avoid;
+  padding-top: var(--tcw-space-5);
+}
+
+.tcw-hotkey-heading {
+  padding-bottom: var(--tcw-space-3);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  font-weight: var(--tcw-weight-strong);
+  text-transform: var(--tcw-label-case);
+  letter-spacing: var(--tcw-label-tracking);
+}
+
+/* What it does on the left, its keys on the right, the keys in a column of their own. */
+.tcw-hotkey-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--tcw-space-4);
+  min-height: calc(var(--tcw-space-6) + var(--tcw-space-3));
+  padding: var(--tcw-space-2) 0;
+}
+
+.tcw-hotkey-label {
+  min-width: 0;
+  color: var(--tcw-text);
+  font-size: var(--tcw-font-size-sm);
+  line-height: 1.4;
+}
+
+.tcw-hotkey-keys {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--tcw-space-2);
+  flex: none;
+  max-width: 55%;
+}
+
+/* A key: its name in the mono face on a key's face. */
+.tcw-hotkey-key,
+.tcw-cp-key {
+  display: inline-block;
+  min-width: calc(var(--tcw-space-6) - var(--tcw-space-2));
+  padding: 0 var(--tcw-space-3);
+  border: var(--tcw-border-w) solid var(--tcw-border);
+  border-bottom-width: 2px;
+  border-radius: var(--tcw-tag-radius);
+  background: var(--tcw-bg);
+  color: var(--tcw-text-dim);
+  font-family: var(--tcw-font-mono);
+  font-size: var(--tcw-font-size-xs);
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* A gesture is not a key: its words, quieter. */
+.tcw-hotkey-gesture {
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  white-space: nowrap;
+}
+
+.tcw-hotkey-sep {
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+}
+
+.tcw-hotkey-empty {
+  padding: var(--tcw-space-6) 0;
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-sm);
+}
+
+/* How to open it again, at its foot. */
+.tcw-hotkey-foot {
+  flex: none;
+  padding: var(--tcw-space-5) var(--tcw-space-6);
+  border-top: 1px solid var(--tcw-divider);
+  border-radius: 0 0 var(--tcw-dialog-radius) var(--tcw-dialog-radius);
+  background: var(--tcw-bg-surface);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+}
+
+/* === The command palette === */
+
+/* 610 wide, a third of the way down: a launcher, not a form; its search is the dialogs' search row. */
+.tcw-modal.tcw-cp {
+  top: 19.1%;
+  transform: translate(-50%, 0);
+  width: 610px;
+  max-height: min(610px, 76.4vh);
+  max-height: min(610px, 76.4dvh);
+  animation: none;
+}
+
+.tcw-cp-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A row the arrows reach scrolls in below its group's heading, not under it. */
+  scroll-padding-block-start: calc(var(--tcw-space-5) + var(--tcw-space-2) + var(--tcw-font-size-xs) * 1.5);
+  padding: 0 var(--tcw-space-4) var(--tcw-space-4);
+}
+
+.tcw-cp-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--tcw-space-5) var(--tcw-space-4) var(--tcw-space-2);
+  background: var(--tcw-bg-elevated);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  font-weight: var(--tcw-weight-strong);
+  text-transform: var(--tcw-label-case);
+  letter-spacing: var(--tcw-label-tracking);
+}
+
+.tcw-cp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-4);
+  min-height: var(--tcw-menu-item-h);
+  padding: 0 var(--tcw-space-4);
+  border-radius: var(--tcw-menu-item-radius);
+  color: var(--tcw-text);
+  font-size: var(--tcw-font-size);
+  cursor: pointer;
+}
+
+.tcw-cp-row.tcw-selected {
+  background: var(--tcw-hover-bg);
+}
+
+.tcw-cp-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What is on now: its name in ink, a check at the end. */
+.tcw-cp-row.tcw-on .tcw-cp-label {
+  color: var(--tcw-accent);
+}
+
+.tcw-cp-check {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--tcw-accent);
+}
+
+.tcw-cp-empty {
+  padding: var(--tcw-space-6) var(--tcw-space-4);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-sm);
+}
+
+/* === Layouts === */
+
+/* 480, as the settings of an indicator: a list of names and when they were saved. On a phone, the sheet's width. */
+.tcw-modal.tcw-layouts-dialog {
+  max-height: min(610px, 86vh);
+  max-height: min(610px, 86dvh);
+}
+@media (min-width: 641px) {
+  .tcw-modal.tcw-layouts-dialog { width: 480px; }
+}
+
+.tcw-layouts-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--tcw-space-3) var(--tcw-space-4) var(--tcw-space-5);
+}
+
+.tcw-layouts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tcw-space-1);
+}
+
+.tcw-layouts-row {
+  display: flex;
+  align-items: center;
+  gap: var(--tcw-space-2);
+  padding-inline-end: var(--tcw-space-3);
+  border-radius: var(--tcw-menu-item-radius);
+}
+
+.tcw-layouts-row:hover,
+.tcw-layouts-row:focus-within {
+  background: var(--tcw-hover-bg);
+}
+
+/* A column for the check of the one open, so every name starts at the same place. */
+.tcw-layouts-open {
+  display: grid;
+  grid-template-columns: var(--tcw-space-5) minmax(0, 1fr);
+  column-gap: var(--tcw-space-3);
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: var(--tcw-space-3) var(--tcw-space-4);
+  border: none;
+  border-radius: var(--tcw-menu-item-radius);
+  background: transparent;
+  color: var(--tcw-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tcw-layouts-open:focus-visible {
+  outline: none;
+  box-shadow: var(--tcw-ring);
+}
+
+.tcw-layouts-name,
+.tcw-layouts-meta {
+  grid-column: 2;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tcw-layouts-name {
+  font-size: var(--tcw-font-size);
+  font-weight: var(--tcw-weight-strong);
+}
+
+.tcw-layouts-meta {
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcw-layouts-check {
+  display: inline-grid;
+  place-items: center;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  color: var(--tcw-accent);
+}
+
+.tcw-layouts-open[aria-current='true'] .tcw-layouts-name {
+  color: var(--tcw-accent);
+}
+
+/* Rename and delete show on the row in hand; always on a touch screen. */
+.tcw-layouts-row .tcw-account-actions {
+  display: flex;
+  gap: var(--tcw-space-1);
+  opacity: 0;
+  transition: opacity var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+.tcw-layouts-row:is(:hover, :focus-within) .tcw-account-actions,
+.tcw-layouts-row .tcw-account-actions:has(.tcw-layouts-confirm) {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .tcw-layouts-row .tcw-account-actions {
+    opacity: 1;
+  }
+}
+
+.tcw-layouts-confirm {
+  height: var(--tcw-control-h);
+  padding: 0 var(--tcw-space-4);
+  border: none;
+  border-radius: var(--tcw-control-radius);
+  background: var(--tcw-red);
+  /* The accent fill's ink reads on the red too: dark on the dark theme's, white on the light's. */
+  color: var(--tcw-accent-ink);
+  font: inherit;
+  font-size: var(--tcw-font-size-sm);
+  font-weight: var(--tcw-weight-strong);
+  cursor: pointer;
+}
+
+.tcw-layouts-confirm:focus-visible {
+  outline: none;
+  box-shadow: var(--tcw-ring);
+}
+
+/* A phone: the sheets as tall as they go, the shortcuts in one column. */
+@media (max-width: 640px) {
+  .tcw-modal.tcw-hotkey-sheet {
+    height: calc(92vh - var(--tcw-keyboard-inset, 0px));
+    height: calc(92dvh - var(--tcw-keyboard-inset, 0px));
+  }
+
+  .tcw-hotkey-body {
+    padding-inline: var(--tcw-space-4);
+  }
+
+  .tcw-hotkey-columns {
+    columns: 1;
+  }
+
+  /* Their own heights outrank the sheet's: give them back its height, less the keyboard, and the palette its slide up. */
+  .tcw-modal.tcw-cp,
+  .tcw-modal.tcw-layouts-dialog {
+    max-height: calc(92vh - var(--tcw-keyboard-inset, 0px));
+    max-height: calc(92dvh - var(--tcw-keyboard-inset, 0px));
+  }
+
+  .tcw-modal.tcw-cp {
+    top: auto;
+    transform: none;
+    animation: tcw-modal-in var(--tcw-dur-slow) var(--tcw-ease-out);
+  }
+
+  .tcw-cp-row {
+    min-height: 44px;
+  }
+}
+
+/* === The order ticket === */
+
+/* 480, as a drawing's settings: the side, the order, its stop and target, then the receipt. On a phone, the sheet's width. */
+.tcw-modal.tcw-order-ticket {
+  max-height: min(610px, 92vh);
+  max-height: min(610px, 92dvh);
+}
+@media (min-width: 641px) {
+  .tcw-modal.tcw-order-ticket { width: 480px; }
+}
+.tcw-order-ticket[data-side='buy'] { --tcw-side: var(--tcw-green); }
+.tcw-order-ticket[data-side='sell'] { --tcw-side: var(--tcw-red); }
+
+.tcw-ticket-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tcw-space-4);
+  min-width: 0;
+}
+.tcw-ticket-symbol {
+  overflow: hidden;
+  color: var(--tcw-text-muted);
+  font-family: var(--tcw-font-mono);
+  font-size: var(--tcw-font-size);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tcw-ticket-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Buy and Sell: the chosen one filled with its colour, the ground's own colour on it. */
+.tcw-ticket-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--tcw-space-3);
+  margin-bottom: var(--tcw-space-4);
+}
+.tcw-ticket-side-btn {
+  height: 34px;
+  border: var(--tcw-border-w) solid var(--tcw-border-strong);
+  border-radius: var(--tcw-control-radius);
+  background: transparent;
+  color: var(--tcw-text-dim);
+  font: inherit;
+  font-size: var(--tcw-font-size-lg);
+  font-weight: var(--tcw-weight-strong);
+  cursor: pointer;
+  transition: background var(--tcw-dur-fast) var(--tcw-ease), color var(--tcw-dur-fast) var(--tcw-ease);
+}
+.tcw-ticket-side-btn:hover { color: var(--tcw-text); }
+.tcw-ticket-buy[aria-pressed='true'] { border-color: var(--tcw-green); background: var(--tcw-green); color: var(--tcw-bg); }
+.tcw-ticket-sell[aria-pressed='true'] { border-color: var(--tcw-red); background: var(--tcw-red); color: var(--tcw-bg); }
+.tcw-ticket-side-btn:focus-visible { outline: none; box-shadow: var(--tcw-ring); }
+
+/* A row's control goes under its name when they don't fit side by side (a long choice at 320 px). */
+.tcw-ticket-row {
+  flex-wrap: wrap;
+  gap: var(--tcw-space-3) var(--tcw-space-5);
+}
+/* When an order good till a date ends: its date and its time side by side, the date taking what room is left;
+   under each other where the ticket is too narrow for both. */
+.tcw-ticket-expiry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--tcw-space-2);
+  min-width: 0;
+}
+.tcw-ticket-expiry > input {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.tcw-ticket-market {
+  color: var(--tcw-text-dim);
+  font-family: var(--tcw-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A stop or a target: its switch, its name with how far it is under it, then its price. */
+.tcw-ticket-optional {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--tcw-space-4);
+}
+.tcw-ticket-optional-name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tcw-space-1);
+  min-width: 0;
+}
+/* The stop-loss's trail: its switch under the stop's, in the same column, its name beside it. */
+.tcw-ticket-trail {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--tcw-space-4);
+}
+
+.tcw-ticket-away {
+  color: var(--tcw-text-muted);
+  font-family: var(--tcw-font-mono);
+  font-size: var(--tcw-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  /* Left to right inside, but at the name's start in either direction (the column's, not its own). */
+  align-self: flex-start;
+}
+
+/* The receipt: under a torn-paper rule, each sum a label and a figure in the mono type. */
+.tcw-ticket-summary:not(:empty) {
+  display: grid;
+  gap: var(--tcw-space-2);
+  margin: 0 var(--tcw-space-6) var(--tcw-space-4);
+  padding-top: var(--tcw-space-4);
+  border-top: var(--tcw-border-w) dashed var(--tcw-border-strong);
+}
+.tcw-ticket-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--tcw-space-5);
+  color: var(--tcw-text-muted);
+  font-size: var(--tcw-font-size-sm);
+}
+.tcw-ticket-figure {
+  color: var(--tcw-text);
+  font-family: var(--tcw-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* The order's value: the last line before the button that sends it, and the one read first. */
+.tcw-ticket-summary-row[data-row='value'] {
+  align-items: baseline;
+  color: var(--tcw-text-dim);
+}
+.tcw-ticket-summary-row[data-row='value'] .tcw-ticket-figure {
+  font-size: var(--tcw-font-size-lg);
+  font-weight: var(--tcw-weight-strong);
+}
+/* The account's currency after its money: a unit, quieter and smaller than the figure it follows. */
+.tcw-ticket-unit {
+  color: var(--tcw-text-dim);
+  font-size: var(--tcw-font-size-sm);
+  font-weight: 400;
+}
+
+.tcw-ticket-figure.tcw-ticket-up { color: var(--tcw-green); }
+.tcw-ticket-figure.tcw-ticket-down { color: var(--tcw-red); }
+
+.tcw-ticket-problems {
+  padding: 0 var(--tcw-space-6) var(--tcw-space-4);
+  color: var(--tcw-red);
+  font-size: var(--tcw-font-size-sm);
+}
+.tcw-ticket-problems p { margin: var(--tcw-space-1) 0; }
+
+/* Cancel and Place alone, at the end, as tall as each other. */
+.tcw-order-ticket .tcw-modal-footer { justify-content: flex-end; }
+.tcw-order-ticket .tcw-modal-footer button { height: var(--tcw-menu-item-h); padding-block: 0; }
+.tcw-ticket-place {
+  height: var(--tcw-menu-item-h);
+  padding-inline: var(--tcw-space-6);
+  border: none;
+  border-radius: var(--tcw-control-radius);
+  background: var(--tcw-side, var(--tcw-accent));
+  color: var(--tcw-bg);
+  font: inherit;
+  font-size: var(--tcw-font-size);
+  font-weight: var(--tcw-weight-strong);
+  cursor: pointer;
+}
+.tcw-ticket-place:hover:not(:disabled) { background: color-mix(in srgb, var(--tcw-side, var(--tcw-accent)) 86%, var(--tcw-text)); }
+.tcw-ticket-place:disabled { opacity: 0.45; cursor: not-allowed; }
+.tcw-ticket-place:focus-visible { outline: none; box-shadow: var(--tcw-ring); }
+
+/* A phone: the ticket is a sheet above the keyboard, its controls a finger's size. */
+@media (max-width: 640px) {
+  .tcw-modal.tcw-order-ticket {
+    max-height: calc(92vh - var(--tcw-keyboard-inset, 0px));
+    max-height: calc(92dvh - var(--tcw-keyboard-inset, 0px));
+  }
+  .tcw-stepper .tcw-indi-input { width: 96px; }
+  .tcw-stepper-btn, .tcw-segment { min-width: 34px; }
+  .tcw-segment { height: 34px; }
+  .tcw-stepper { height: 38px; }
+}
+
+/* Forced colours drop the box-shadow rings: an outline marks focus and the chosen side. */
+@media (forced-colors: active) {
+  .tcw-ticket-side-btn[aria-pressed='true'] { outline: 2px solid Highlight; }
+  .tcw-ticket-place { border: 1px solid ButtonText; }
+  .tcw-ticket-side-btn:focus-visible,
+  .tcw-ticket-place:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  /* A limit has no box in Graphite: here it has one again, and an outline on focus. */
+  .tcw-root .tcw-order-ticket .tcw-ticket-limit.tcw-ticket-limit { border: 1px solid ButtonText; }
+  .tcw-ticket-limit:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+
+/* What a confirmation asks: one sentence, the trade in full. */
+.tcw-confirm-text {
+  margin: 0;
+  color: var(--tcw-text);
+  font-size: var(--tcw-font-size);
+  line-height: var(--tcw-line-height);
+  overflow-wrap: anywhere;
+}
+
+/* Its two buttons at a control's height, which a finger's press raises. */
+.tcw-confirm .tcw-modal-footer > button {
+  height: var(--tcw-control-h);
+  padding-block: 0;
+}
+
+/* The day's ceiling, reference and floor over the ticket's price: each a press that sets the price. */
+.tcw-ticket-limits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--tcw-space-2);
+}
+
+.tcw-ticket-limit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tcw-space-2);
+  height: var(--tcw-control-h-sm);
+  padding: 0 var(--tcw-space-4);
+  border: var(--tcw-border-w) solid var(--tcw-border);
+  border-radius: var(--tcw-control-radius);
+  background: transparent;
+  color: var(--tcw-text);
+  font: inherit;
+  font-size: var(--tcw-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background var(--tcw-dur-fast) var(--tcw-ease), border-color var(--tcw-dur-fast) var(--tcw-ease);
+}
+
+.tcw-ticket-limit:hover { background: var(--tcw-hover-bg); border-color: var(--tcw-border-strong); }
+.tcw-ticket-limit:focus-visible { outline: none; box-shadow: var(--tcw-ring); }
+.tcw-ticket-limit-name { color: var(--tcw-text-dim); }
+
+/*
+ * Graphite's ticket, on the look's five heights: a side and a field 36, a segment 28, the
+ * buttons that send and leave 40. Its title is the order's value's size, not a page's heading.
+ */
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-modal-header h3 {
+  font-size: var(--tcw-font-size-lg);
+  font-weight: var(--tcw-weight-strong);
+}
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-side-btn { height: 36px; font-size: var(--tcw-font-size); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-stepper { height: 36px; }
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-segment { height: 28px; }
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-modal-footer button { height: 40px; }
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-modal-footer .tcw-ticket-place { flex: 1; }
+/*
+ * Its rows have no rules between them: their room tells them apart, and the one line left is the
+ * one over the order's value. The day's limits are figures to press, with no box until the
+ * pointer is over one. The side not picked is in the plain weight. The button that sends is as
+ * wide as the ticket leaves it, Cancel beside it.
+ */
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-settings-row + .tcw-settings-row { border-top: 0; }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-limits { gap: var(--tcw-space-3); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-limit { padding-inline: var(--tcw-space-3); border: 0; }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-side-btn[aria-pressed='false'] { font-weight: var(--tcw-weight); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-footer-end { flex: 1; }
+/*
+ * By DESIGN.md: the one line of the ticket, over the order's value, is solid like every other;
+ * and the day's limits stand by the price they set, not by the quantity over them.
+ */
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-summary:not(:empty) {
+  border-top-style: solid;
+  border-top-color: var(--tcw-divider);
+}
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-limits { margin-top: var(--tcw-space-3); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-limits + .tcw-ticket-row { padding-top: var(--tcw-space-1); }
+
+/*
+ * Graphite's buttons that buy and sell. A side's colour on the chart (a candle, a figure) is too
+ * light a ground for white type, so what is pressed to trade has fills of its own, a shade deeper,
+ * with white on them at 4.5:1 or more; over the pointer they go deeper still, never lighter. A
+ * filled button has no border: its ground is its edge. What is not picked, and what leaves, is a
+ * neutral ground with no border either. A field keeps its line, to show where it is typed in.
+ */
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket[data-side='buy'],
+.tcw-root[data-tcw-ui='graphite'] .tcw-quote-buy { --tcw-side-fill: var(--tcw-buy-fill); --tcw-side-fill-hover: var(--tcw-buy-fill-hover); --tcw-side-fill-active: var(--tcw-buy-fill-active); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket[data-side='sell'],
+.tcw-root[data-tcw-ui='graphite'] .tcw-quote-sell { --tcw-side-fill: var(--tcw-sell-fill); --tcw-side-fill-hover: var(--tcw-sell-fill-hover); --tcw-side-fill-active: var(--tcw-sell-fill-active); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-side-btn {
+  border: none;
+  background: var(--tcw-active-bg);
+}
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-buy[aria-pressed='true'] { background: var(--tcw-buy-fill); color: var(--tcw-fill-ink); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-sell[aria-pressed='true'] { background: var(--tcw-sell-fill); color: var(--tcw-fill-ink); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-place {
+  background: var(--tcw-side-fill, var(--tcw-accent-fill));
+  color: var(--tcw-fill-ink);
+}
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-place:hover:not(:disabled) { background: var(--tcw-side-fill-hover, var(--tcw-accent-fill)); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-footer-cancel {
+  border: none;
+  background: var(--tcw-active-bg);
+}
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-stepper-btn { background: var(--tcw-active-bg); }
+/* One edge and one ring to a field: the stepper's, not its input's inside it. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-stepper .tcw-indi-input,
+.tcw-root[data-tcw-ui='graphite'] .tcw-stepper .tcw-indi-input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+/* The quotes on the chart: a tint of their side with no border, the side's fill under the pointer. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-quote-btn {
+  border: none;
+  background: color-mix(in srgb, var(--tcw-side) 20%, var(--tcw-bg));
+}
+.tcw-root[data-tcw-ui='graphite'] .tcw-quote-btn:hover:not(:disabled) {
+  background: var(--tcw-side-fill);
+  color: var(--tcw-fill-ink);
+}
+/*
+ * Each has a state under the pointer and one pressed: a fill goes a step deeper each time, a
+ * neutral ground a step lighter.
+ */
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-buy[aria-pressed='true']:hover { background: var(--tcw-buy-fill-hover); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-sell[aria-pressed='true']:hover { background: var(--tcw-sell-fill-hover); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-buy[aria-pressed='true']:active { background: var(--tcw-buy-fill-active); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-sell[aria-pressed='true']:active { background: var(--tcw-sell-fill-active); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-place:active:not(:disabled),
+.tcw-root[data-tcw-ui='graphite'] .tcw-quote-btn:active:not(:disabled) { background: var(--tcw-side-fill-active, var(--tcw-accent-fill)); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-side-btn[aria-pressed='false']:hover,
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-footer-cancel:hover,
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-stepper-btn:hover { background: var(--tcw-border-strong); color: var(--tcw-text); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-ticket-side-btn[aria-pressed='false']:active,
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-footer-cancel:active,
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-stepper-btn:active { background: color-mix(in srgb, var(--tcw-border-strong) 78%, var(--tcw-text)); }
+/* On a light chart the quotes' tint is lighter, to keep their words at 4.5:1. */
+.tcw-root[data-tcw-ui='graphite'][data-tcw-theme='light'] .tcw-quote-btn { background: color-mix(in srgb, var(--tcw-side) 12%, var(--tcw-bg)); }
+/*
+ * The ticket opens in its quantity, and a field focused by the widget shows a ring as if a key
+ * had found it: here a field in focus has a quiet edge, a line in the muted text's colour.
+ */
+.tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-stepper:focus-within {
+  border-color: var(--tcw-text-muted);
+  box-shadow: none;
+}
+/* With the system's colours a ground is no edge: the buttons without a border get one back. */
+@media (forced-colors: active) {
+  .tcw-root[data-tcw-ui='graphite'] .tcw-ticket-side-btn,
+  .tcw-root[data-tcw-ui='graphite'] .tcw-order-ticket .tcw-footer-cancel,
+  .tcw-root[data-tcw-ui='graphite'] .tcw-quote-btn {
+    border: var(--tcw-border-w) solid ButtonText;
+  }
+}
+
+/*
+ * Graphite: the chart's dialogs (Indicators, Symbol search, Chart Settings, an indicator's and a
+ * drawing's settings) by DESIGN.md.
+ */
+/* A dialog's title is 15 px: at 21 it was the largest thing on the screen, over the chart it is about. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-modal-header h3 {
+  font-size: var(--tcw-font-size-lg);
+  letter-spacing: 0;
+}
+/* A heading of a column or of a group is not strong: its place says what it is. */
+.tcw-root[data-tcw-ui='graphite'] :is(.tcw-ip-heading, .tcw-ss-head, .tcw-ss-heading) { font-weight: var(--tcw-weight); }
+/* A colour's code is a figure, in the figures' face (its digits of one width), not a line of code. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-color-hex {
+  font-family: var(--tcw-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+/* How many of an indicator are on the chart is a plain number, not a badge in the accent. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-ip-count {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  margin-inline-start: var(--tcw-space-3);
+  background: none;
+  /* The text's own colour: beside the kind, in the muted one, it read as part of it. */
+  color: var(--tcw-text);
+  font-family: var(--tcw-font-mono);
+}
+/* The symbol on the chart is marked as a picked thing is: its row's ground and a tick, in the text's colour. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-ss-row.tcw-current .tcw-ss-symbol,
+.tcw-root[data-tcw-ui='graphite'] .tcw-ss-check { color: var(--tcw-text); }
+/* The other choice beside the filled button is neutral, with no border; a menu's button is quiet. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-footer-cancel {
+  border: none;
+  background: var(--tcw-active-bg);
+}
+.tcw-root[data-tcw-ui='graphite'] .tcw-footer-cancel:hover { background: var(--tcw-border-strong); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-footer-cancel:active { background: color-mix(in srgb, var(--tcw-border-strong) 78%, var(--tcw-text)); }
+.tcw-root[data-tcw-ui='graphite'] .tcw-footer-menu { border-color: transparent; }
+.tcw-root[data-tcw-ui='graphite'] .tcw-footer-menu[aria-expanded='true'] { background: var(--tcw-active-bg); }
+/* On a phone the tabs run in a row: quiet buttons there too, the picked one on its ground, none outlined. */
+.tcw-root[data-tcw-ui='graphite'] :is(.tcw-ip-tab, .tcw-set-tab) { border-color: transparent; }
+/* The button that gives a colour back to the part is neutral too: no outline, and no accent on it under the pointer. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-color-auto-btn {
+  border-color: transparent;
+  background: var(--tcw-active-bg);
+}
+.tcw-root[data-tcw-ui='graphite'] .tcw-color-auto-btn:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background: var(--tcw-border-strong);
+  color: var(--tcw-text);
+}
+/* A colour left to the part itself is the swatch faded: a dashed edge said nothing more. */
+.tcw-root[data-tcw-ui='graphite'] .tcw-color-auto input[type='color'] { border-style: solid; }
+@media (forced-colors: active) {
+  .tcw-root[data-tcw-ui='graphite'] .tcw-footer-cancel,
+  .tcw-root[data-tcw-ui='graphite'] .tcw-footer-menu,
+  .tcw-root[data-tcw-ui='graphite'] .tcw-color-auto-btn { border: var(--tcw-border-w) solid ButtonText; }
+}
+
+/* A search on its way: a ring turns at the box's end. Shown after a pause, so a quick answer
+   shows none; the ring is the loading pill's (tcw-history-spin). */
+.tcw-ss-busy {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--tcw-accent-soft);
+  border-top-color: var(--tcw-accent);
+  border-radius: 50%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.tcw-ss-search--busy .tcw-ss-busy {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--tcw-dur-fast) var(--tcw-ease) 150ms, visibility 0s linear 150ms;
+  animation: tcw-history-spin 0.8s linear infinite;
+}

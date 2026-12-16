@@ -1,0 +1,4943 @@
+[
+  {
+    "id": "sma",
+    "name": "Simple Moving Average",
+    "shortName": "SMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 20,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "SMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "ema",
+    "name": "Exponential Moving Average",
+    "shortName": "EMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 20,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "EMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "bb",
+    "name": "Bollinger Bands",
+    "shortName": "BB",
+    "placement": "overlay",
+    "category": "bands",
+    "params": {
+      "period": 20,
+      "stdDev": 2,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "stdDev": {
+        "kind": "number",
+        "min": 0.1,
+        "step": 0.1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "upper",
+        "title": "Upper",
+        "kind": "line"
+      },
+      {
+        "key": "middle",
+        "title": "Basis",
+        "kind": "line"
+      },
+      {
+        "key": "lower",
+        "title": "Lower",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "vwap",
+    "name": "Volume Weighted Average Price",
+    "shortName": "VWAP",
+    "placement": "overlay",
+    "category": "volume",
+    "params": {
+      "anchor": "session"
+    },
+    "inputs": {
+      "anchor": {
+        "kind": "choice",
+        "options": [
+          "session",
+          "week",
+          "month",
+          "all"
+        ]
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "VWAP",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "ichimoku",
+    "name": "Ichimoku Cloud",
+    "shortName": "Ichimoku",
+    "placement": "overlay",
+    "category": "trend",
+    "params": {
+      "tenkan": 9,
+      "kijun": 26,
+      "senkou": 52,
+      "displacement": 26
+    },
+    "inputs": {
+      "tenkan": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "kijun": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "senkou": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "displacement": {
+        "kind": "int",
+        "min": 0,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "tenkan",
+        "title": "Conversion",
+        "kind": "line"
+      },
+      {
+        "key": "kijun",
+        "title": "Base",
+        "kind": "line"
+      },
+      {
+        "key": "senkouA",
+        "title": "Lead A",
+        "kind": "line"
+      },
+      {
+        "key": "senkouB",
+        "title": "Lead B",
+        "kind": "line"
+      },
+      {
+        "key": "chikou",
+        "title": "Lagging Span",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "psar",
+    "name": "Parabolic SAR",
+    "shortName": "SAR",
+    "placement": "overlay",
+    "category": "trend",
+    "params": {
+      "step": 0.02,
+      "max": 0.2
+    },
+    "inputs": {
+      "step": {
+        "kind": "number",
+        "min": 0.01,
+        "step": 0.01
+      },
+      "max": {
+        "kind": "number",
+        "min": 0.01,
+        "step": 0.01
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "SAR",
+        "kind": "dots"
+      }
+    ]
+  },
+  {
+    "id": "supertrend",
+    "name": "Supertrend",
+    "shortName": "Supertrend",
+    "placement": "overlay",
+    "category": "trend",
+    "params": {
+      "period": 10,
+      "multiplier": 3
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "multiplier": {
+        "kind": "number",
+        "min": 0.1,
+        "step": 0.1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Supertrend",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "keltner",
+    "name": "Keltner Channel",
+    "shortName": "KC",
+    "placement": "overlay",
+    "category": "bands",
+    "params": {
+      "emaPeriod": 20,
+      "atrPeriod": 10,
+      "multiplier": 1.5
+    },
+    "inputs": {
+      "emaPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "atrPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "multiplier": {
+        "kind": "number",
+        "min": 0.1,
+        "step": 0.1
+      }
+    },
+    "plots": [
+      {
+        "key": "upper",
+        "title": "Upper",
+        "kind": "line"
+      },
+      {
+        "key": "middle",
+        "title": "Basis",
+        "kind": "line"
+      },
+      {
+        "key": "lower",
+        "title": "Lower",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "donchian",
+    "name": "Donchian Channel",
+    "shortName": "DC",
+    "placement": "overlay",
+    "category": "bands",
+    "params": {
+      "period": 20
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "upper",
+        "title": "Upper",
+        "kind": "line"
+      },
+      {
+        "key": "middle",
+        "title": "Basis",
+        "kind": "line"
+      },
+      {
+        "key": "lower",
+        "title": "Lower",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "pivots",
+    "name": "Pivot Points",
+    "shortName": "Pivots",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {
+      "lookback": 24,
+      "type": "traditional"
+    },
+    "inputs": {
+      "lookback": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "type": {
+        "kind": "choice",
+        "options": [
+          "traditional",
+          "fibonacci",
+          "woodie",
+          "classic",
+          "camarilla",
+          "dm"
+        ]
+      }
+    },
+    "plots": [
+      {
+        "key": "r3",
+        "title": "R3",
+        "kind": "line"
+      },
+      {
+        "key": "r2",
+        "title": "R2",
+        "kind": "line"
+      },
+      {
+        "key": "r1",
+        "title": "R1",
+        "kind": "line"
+      },
+      {
+        "key": "pp",
+        "title": "P",
+        "kind": "line"
+      },
+      {
+        "key": "s1",
+        "title": "S1",
+        "kind": "line"
+      },
+      {
+        "key": "s2",
+        "title": "S2",
+        "kind": "line"
+      },
+      {
+        "key": "s3",
+        "title": "S3",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "avwap",
+    "name": "Anchored VWAP",
+    "shortName": "AVWAP",
+    "placement": "overlay",
+    "category": "volume",
+    "params": {
+      "anchorTime": 0
+    },
+    "inputs": {
+      "anchorTime": {
+        "kind": "int",
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "AVWAP",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "zigzag",
+    "name": "ZigZag",
+    "shortName": "ZigZag",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {
+      "deviation": 5
+    },
+    "inputs": {
+      "deviation": {
+        "kind": "number",
+        "min": 0.1,
+        "step": 0.1
+      }
+    },
+    "plots": [
+      {
+        "key": "pivot",
+        "title": "Pivot",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "lrc",
+    "name": "Linear Regression Channel",
+    "shortName": "LRC",
+    "placement": "overlay",
+    "category": "bands",
+    "params": {
+      "period": 100,
+      "stdDev": 2,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      },
+      "stdDev": {
+        "kind": "number",
+        "min": 0.1,
+        "step": 0.1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "upper",
+        "title": "Upper",
+        "kind": "line"
+      },
+      {
+        "key": "middle",
+        "title": "Basis",
+        "kind": "line"
+      },
+      {
+        "key": "lower",
+        "title": "Lower",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "hma",
+    "name": "Hull Moving Average",
+    "shortName": "HMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 21,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "HMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "mtfma",
+    "name": "MTF Moving Average",
+    "shortName": "MTF MA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 50,
+      "timeframe": "1d",
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "timeframe": {
+        "kind": "text"
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "MA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "svwap",
+    "name": "Session VWAP",
+    "shortName": "SVWAP",
+    "placement": "overlay",
+    "category": "volume",
+    "params": {
+      "bands": 1
+    },
+    "inputs": {
+      "bands": {
+        "kind": "int",
+        "min": 0,
+        "max": 3,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "VWAP",
+        "kind": "line"
+      },
+      {
+        "key": "u1",
+        "title": "+1σ",
+        "kind": "line"
+      },
+      {
+        "key": "l1",
+        "title": "−1σ",
+        "kind": "line"
+      },
+      {
+        "key": "u2",
+        "title": "+2σ",
+        "kind": "line"
+      },
+      {
+        "key": "l2",
+        "title": "−2σ",
+        "kind": "line"
+      },
+      {
+        "key": "u3",
+        "title": "+3σ",
+        "kind": "line"
+      },
+      {
+        "key": "l3",
+        "title": "−3σ",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "chandelier",
+    "name": "Chandelier Exit",
+    "shortName": "CE",
+    "placement": "overlay",
+    "category": "trend",
+    "params": {
+      "period": 22,
+      "multiplier": 3
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "multiplier": {
+        "kind": "number",
+        "min": 0.1,
+        "step": 0.1
+      }
+    },
+    "plots": [
+      {
+        "key": "long",
+        "title": "Long",
+        "kind": "line"
+      },
+      {
+        "key": "short",
+        "title": "Short",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "alligator",
+    "name": "Alligator",
+    "shortName": "Alligator",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "jaw": 13,
+      "teeth": 8,
+      "lips": 5,
+      "jawShift": 8,
+      "teethShift": 5,
+      "lipsShift": 3
+    },
+    "inputs": {
+      "jaw": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "teeth": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "lips": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "jawShift": {
+        "kind": "int",
+        "min": 0,
+        "step": 1
+      },
+      "teethShift": {
+        "kind": "int",
+        "min": 0,
+        "step": 1
+      },
+      "lipsShift": {
+        "kind": "int",
+        "min": 0,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "jaw",
+        "title": "Jaw",
+        "kind": "line"
+      },
+      {
+        "key": "teeth",
+        "title": "Teeth",
+        "kind": "line"
+      },
+      {
+        "key": "lips",
+        "title": "Lips",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "vwma",
+    "name": "Volume Weighted Moving Average",
+    "shortName": "VWMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 20,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "VWMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "wma",
+    "name": "Weighted Moving Average",
+    "shortName": "WMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 20,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "WMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "envelope",
+    "name": "Moving Average Envelope",
+    "shortName": "Env",
+    "placement": "overlay",
+    "category": "bands",
+    "params": {
+      "period": 20,
+      "percent": 2.5,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "percent": {
+        "kind": "number",
+        "min": 0,
+        "step": 0.1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "upper",
+        "title": "Upper",
+        "kind": "line"
+      },
+      {
+        "key": "basis",
+        "title": "Basis",
+        "kind": "line"
+      },
+      {
+        "key": "lower",
+        "title": "Lower",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "tema",
+    "name": "Triple EMA",
+    "shortName": "TEMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 20,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "TEMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "rsi",
+    "name": "Relative Strength Index",
+    "shortName": "RSI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 14,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "RSI",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      30,
+      70
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "macd",
+    "name": "MACD",
+    "shortName": "MACD",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "fast": 12,
+      "slow": 26,
+      "signal": 9,
+      "source": "close"
+    },
+    "inputs": {
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "histogram",
+        "title": "Histogram",
+        "kind": "histogram"
+      },
+      {
+        "key": "macd",
+        "title": "MACD",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "stochastic",
+    "name": "Stochastic Oscillator",
+    "shortName": "Stoch",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "kPeriod": 14,
+      "dPeriod": 3,
+      "smooth": 3
+    },
+    "inputs": {
+      "kPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "dPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "smooth": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "k",
+        "title": "%K",
+        "kind": "line"
+      },
+      {
+        "key": "d",
+        "title": "%D",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      20,
+      80
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "atr",
+    "name": "Average True Range",
+    "shortName": "ATR",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "ATR",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "adx",
+    "name": "Average Directional Index",
+    "shortName": "ADX",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "adx",
+        "title": "ADX",
+        "kind": "line"
+      },
+      {
+        "key": "plusDI",
+        "title": "+DI",
+        "kind": "line"
+      },
+      {
+        "key": "minusDI",
+        "title": "−DI",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0
+    }
+  },
+  {
+    "id": "obv",
+    "name": "On Balance Volume",
+    "shortName": "OBV",
+    "placement": "panel",
+    "category": "volume",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "OBV",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "williamsR",
+    "name": "Williams %R",
+    "shortName": "%R",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "%R",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      -80,
+      -20
+    ],
+    "scale": {
+      "min": -100,
+      "max": 0
+    }
+  },
+  {
+    "id": "cci",
+    "name": "Commodity Channel Index",
+    "shortName": "CCI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 20
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "CCI",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      -100,
+      0,
+      100
+    ]
+  },
+  {
+    "id": "mfi",
+    "name": "Money Flow Index",
+    "shortName": "MFI",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "MFI",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      20,
+      80
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "aroon",
+    "name": "Aroon",
+    "shortName": "Aroon",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 25
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "up",
+        "title": "Up",
+        "kind": "line"
+      },
+      {
+        "key": "down",
+        "title": "Down",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "roc",
+    "name": "Rate of Change",
+    "shortName": "ROC",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 12,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "ROC",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "tsi",
+    "name": "True Strength Index",
+    "shortName": "TSI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "longPeriod": 25,
+      "shortPeriod": 13,
+      "signalPeriod": 7,
+      "source": "close"
+    },
+    "inputs": {
+      "longPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "shortPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signalPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "tsi",
+        "title": "TSI",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "cmf",
+    "name": "Chaikin Money Flow",
+    "shortName": "CMF",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "period": 20
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "CMF",
+        "kind": "histogram"
+      }
+    ]
+  },
+  {
+    "id": "stddev",
+    "name": "Standard Deviation",
+    "shortName": "StdDev",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 20,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "StdDev",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "volumeProfile",
+    "name": "Volume Profile",
+    "shortName": "VP",
+    "placement": "overlay",
+    "category": "volume",
+    "params": {
+      "rows": 24
+    },
+    "inputs": {
+      "rows": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": []
+  },
+  {
+    "id": "ad",
+    "name": "Accumulation/Distribution",
+    "shortName": "A/D",
+    "placement": "panel",
+    "category": "volume",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "A/D",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "vroc",
+    "name": "Volume Rate of Change",
+    "shortName": "VROC",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "VROC",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "ao",
+    "name": "Awesome Oscillator",
+    "shortName": "AO",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "fast": 5,
+      "slow": 34
+    },
+    "inputs": {
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "AO",
+        "kind": "histogram"
+      }
+    ]
+  },
+  {
+    "id": "chaikinOsc",
+    "name": "Chaikin Oscillator",
+    "shortName": "Chaikin Osc",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "fast": 3,
+      "slow": 10
+    },
+    "inputs": {
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Chaikin",
+        "kind": "histogram"
+      }
+    ]
+  },
+  {
+    "id": "voldelta",
+    "name": "Volume Delta",
+    "shortName": "Vol Δ",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "mode": 0,
+      "anchor": "all"
+    },
+    "inputs": {
+      "mode": {
+        "kind": "int",
+        "label": "Cumulative",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      },
+      "anchor": {
+        "kind": "choice",
+        "options": [
+          "all",
+          "session",
+          "week",
+          "month"
+        ]
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Delta",
+        "kind": "histogram"
+      }
+    ]
+  },
+  {
+    "id": "vortex",
+    "name": "Vortex Indicator",
+    "shortName": "VI",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "viPlus",
+        "title": "VI+",
+        "kind": "line"
+      },
+      {
+        "key": "viMinus",
+        "title": "VI−",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      1
+    ]
+  },
+  {
+    "id": "chop",
+    "name": "Choppiness Index",
+    "shortName": "CHOP",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "CHOP",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      38.2,
+      61.8
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "uo",
+    "name": "Ultimate Oscillator",
+    "shortName": "UO",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "fast": 7,
+      "mid": 14,
+      "slow": 28
+    },
+    "inputs": {
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "mid": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "UO",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      30,
+      70
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "fi",
+    "name": "Force Index",
+    "shortName": "EFI",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "period": 13
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "EFI",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "crsi",
+    "name": "Connors RSI",
+    "shortName": "CRSI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "rsiPeriod": 3,
+      "streakPeriod": 2,
+      "rankPeriod": 100,
+      "source": "close"
+    },
+    "inputs": {
+      "rsiPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "streakPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "rankPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "CRSI",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      10,
+      90
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "coppock",
+    "name": "Coppock Curve",
+    "shortName": "Coppock",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "longRoc": 14,
+      "shortRoc": 11,
+      "wma": 10,
+      "source": "close"
+    },
+    "inputs": {
+      "longRoc": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "shortRoc": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "wma": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Coppock",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "kst",
+    "name": "Know Sure Thing",
+    "shortName": "KST",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "roc1": 10,
+      "roc2": 15,
+      "roc3": 20,
+      "roc4": 30,
+      "sma1": 10,
+      "sma2": 10,
+      "sma3": 10,
+      "sma4": 15,
+      "signal": 9,
+      "source": "close"
+    },
+    "inputs": {
+      "roc1": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "roc2": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "roc3": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "roc4": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "sma1": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "sma2": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "sma3": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "sma4": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "KST",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "elderray",
+    "name": "Elder Ray",
+    "shortName": "Elder Ray",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 13
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "bull",
+        "title": "Bull",
+        "kind": "histogram"
+      },
+      {
+        "key": "bear",
+        "title": "Bear",
+        "kind": "histogram"
+      }
+    ]
+  },
+  {
+    "id": "stc",
+    "name": "Schaff Trend Cycle",
+    "shortName": "STC",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "fast": 23,
+      "slow": 50,
+      "cycle": 10,
+      "source": "close"
+    },
+    "inputs": {
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "cycle": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "STC",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      25,
+      75
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "kvo",
+    "name": "Klinger Oscillator",
+    "shortName": "KVO",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "fast": 34,
+      "slow": 55,
+      "signal": 13
+    },
+    "inputs": {
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "KVO",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "fisher",
+    "name": "Fisher Transform",
+    "shortName": "Fisher",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 9
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Fisher",
+        "kind": "line"
+      },
+      {
+        "key": "trigger",
+        "title": "Trigger",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "dpo",
+    "name": "Detrended Price Oscillator",
+    "shortName": "DPO",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 20,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "DPO",
+        "kind": "histogram"
+      }
+    ]
+  },
+  {
+    "id": "bop",
+    "name": "Balance of Power",
+    "shortName": "BOP",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "smooth": 14
+    },
+    "inputs": {
+      "smooth": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "BOP",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ],
+    "scale": {
+      "min": -1,
+      "max": 1
+    }
+  },
+  {
+    "id": "massindex",
+    "name": "Mass Index",
+    "shortName": "Mass",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "ema": 9,
+      "sum": 25
+    },
+    "inputs": {
+      "ema": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "sum": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Mass",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      26.5,
+      27
+    ]
+  },
+  {
+    "id": "cmo",
+    "name": "Chande Momentum",
+    "shortName": "CMO",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 9,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "CMO",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      -50,
+      0,
+      50
+    ],
+    "scale": {
+      "min": -100,
+      "max": 100
+    }
+  },
+  {
+    "id": "trix",
+    "name": "TRIX",
+    "shortName": "TRIX",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 15,
+      "signal": 9,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "TRIX",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "emv",
+    "name": "Ease of Movement",
+    "shortName": "EOM",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "EOM",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "pvt",
+    "name": "Price Volume Trend",
+    "shortName": "PVT",
+    "placement": "panel",
+    "category": "volume",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "PVT",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "wad",
+    "name": "Williams A/D",
+    "shortName": "WAD",
+    "placement": "panel",
+    "category": "volume",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "WAD",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "chaikinvol",
+    "name": "Chaikin Volatility",
+    "shortName": "CV",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "ema": 10,
+      "roc": 10
+    },
+    "inputs": {
+      "ema": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "roc": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "CV",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "rvi",
+    "name": "Relative Vigor Index",
+    "shortName": "RVGI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 10
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "RVGI",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "stochrsi",
+    "name": "Stochastic RSI",
+    "shortName": "Stoch RSI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "rsiPeriod": 14,
+      "stochPeriod": 14,
+      "k": 3,
+      "d": 3,
+      "source": "close"
+    },
+    "inputs": {
+      "rsiPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "stochPeriod": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "k": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "d": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "k",
+        "title": "%K",
+        "kind": "line"
+      },
+      {
+        "key": "d",
+        "title": "%D",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      20,
+      80
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "ppo",
+    "name": "Percentage Price Oscillator",
+    "shortName": "PPO",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "fast": 12,
+      "slow": 26,
+      "signal": 9,
+      "source": "close"
+    },
+    "inputs": {
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "hist",
+        "title": "Histogram",
+        "kind": "histogram"
+      },
+      {
+        "key": "value",
+        "title": "PPO",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "ac",
+    "name": "Accelerator Oscillator",
+    "shortName": "AC",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "AC",
+        "kind": "histogram"
+      }
+    ]
+  },
+  {
+    "id": "rmi",
+    "name": "Relative Momentum Index",
+    "shortName": "RMI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 20,
+      "momentum": 5,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "momentum": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "RMI",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      30,
+      70
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "disparity",
+    "name": "Disparity Index",
+    "shortName": "DI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 14,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "DI",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "qstick",
+    "name": "Qstick",
+    "shortName": "Qstick",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 8
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Qstick",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "pgo",
+    "name": "Pretty Good Oscillator",
+    "shortName": "PGO",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "PGO",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      -3,
+      0,
+      3
+    ]
+  },
+  {
+    "id": "dema",
+    "name": "Double Exponential Moving Average",
+    "shortName": "DEMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 20,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "DEMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "smma",
+    "name": "Smoothed Moving Average",
+    "shortName": "SMMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 14,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "SMMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "alma",
+    "name": "Arnaud Legoux Moving Average",
+    "shortName": "ALMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 9,
+      "offset": 0.85,
+      "sigma": 6,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "max": 5000,
+        "step": 1
+      },
+      "offset": {
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+      },
+      "sigma": {
+        "kind": "number",
+        "min": 0.5,
+        "step": 0.5
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "ALMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "kama",
+    "name": "Kaufman Adaptive Moving Average",
+    "shortName": "KAMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 10,
+      "fast": 2,
+      "slow": 30,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "KAMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "lsma",
+    "name": "Least Squares Moving Average",
+    "shortName": "LSMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 25,
+      "offset": 0,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "max": 5000,
+        "step": 1
+      },
+      "offset": {
+        "kind": "int",
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "LSMA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "mcginley",
+    "name": "McGinley Dynamic",
+    "shortName": "McGinley",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 14,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "McGinley",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "macross",
+    "name": "MA Cross",
+    "shortName": "MA Cross",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "fast": 9,
+      "slow": 21,
+      "type": "sma",
+      "source": "close"
+    },
+    "inputs": {
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "type": {
+        "kind": "choice",
+        "options": [
+          "sma",
+          "ema",
+          "sma-ema"
+        ]
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "fast",
+        "title": "Fast",
+        "kind": "line"
+      },
+      {
+        "key": "slow",
+        "title": "Slow",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "fractals",
+    "name": "Williams Fractals",
+    "shortName": "Fractals",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {
+      "period": 2
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "max": 10,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "up",
+        "title": "Up",
+        "kind": "markers"
+      },
+      {
+        "key": "down",
+        "title": "Down",
+        "kind": "markers"
+      }
+    ]
+  },
+  {
+    "id": "cks",
+    "name": "Chande Kroll Stop",
+    "shortName": "CKS",
+    "placement": "overlay",
+    "category": "trend",
+    "params": {
+      "p": 10,
+      "x": 1,
+      "q": 9
+    },
+    "inputs": {
+      "p": {
+        "kind": "int",
+        "label": "ATR length",
+        "min": 1,
+        "step": 1
+      },
+      "x": {
+        "kind": "number",
+        "label": "ATR multiplier",
+        "min": 0,
+        "step": 0.1
+      },
+      "q": {
+        "kind": "int",
+        "label": "Stop length",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "long",
+        "title": "Stop Long",
+        "kind": "line"
+      },
+      {
+        "key": "short",
+        "title": "Stop Short",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "bbpb",
+    "name": "Bollinger Bands %B",
+    "shortName": "%B",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 20,
+      "stdDev": 2,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      },
+      "stdDev": {
+        "kind": "number",
+        "min": 0.1,
+        "step": 0.1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "%B",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0,
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "bbw",
+    "name": "Bollinger BandWidth",
+    "shortName": "BBW",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 20,
+      "stdDev": 2,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      },
+      "stdDev": {
+        "kind": "number",
+        "min": 0.1,
+        "step": 0.1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "BBW",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "mom",
+    "name": "Momentum",
+    "shortName": "MOM",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 10,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "MOM",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "hv",
+    "name": "Historical Volatility",
+    "shortName": "HV",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 10,
+      "annual": 365,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      },
+      "annual": {
+        "kind": "number",
+        "label": "Bars per year",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "HV",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0
+    }
+  },
+  {
+    "id": "vo",
+    "name": "Volume Oscillator",
+    "shortName": "Vol Osc",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "short": 5,
+      "long": 10
+    },
+    "inputs": {
+      "short": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "long": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Vol Osc",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "ulcer",
+    "name": "Ulcer Index",
+    "shortName": "Ulcer",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 14,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Ulcer",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0
+    }
+  },
+  {
+    "id": "smi",
+    "name": "Stochastic Momentum Index",
+    "shortName": "SMI",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 10,
+      "smooth": 3,
+      "signal": 3
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "smooth": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "smi",
+        "title": "SMI",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      40,
+      -40
+    ]
+  },
+  {
+    "id": "rvix",
+    "name": "Relative Volatility Index",
+    "shortName": "RVI (vol)",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 10,
+      "smooth": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      },
+      "smooth": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "RVI",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      80,
+      50,
+      20
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "trendstrength",
+    "name": "Trend Strength Index",
+    "shortName": "TSI (trend)",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Trend",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ],
+    "scale": {
+      "min": -1,
+      "max": 1
+    }
+  },
+  {
+    "id": "lrslope",
+    "name": "Linear Regression Slope",
+    "shortName": "LR Slope",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Slope",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "stderror",
+    "name": "Standard Error",
+    "shortName": "StdErr",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 3,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "StdErr",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0
+    }
+  },
+  {
+    "id": "adr",
+    "name": "Average Day Range",
+    "shortName": "ADR",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "ADR",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0
+    }
+  },
+  {
+    "id": "netvolume",
+    "name": "Net Volume",
+    "shortName": "Net Vol",
+    "placement": "panel",
+    "category": "volume",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "Net",
+        "kind": "histogram"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "seb",
+    "name": "Standard Error Bands",
+    "shortName": "SEB",
+    "placement": "overlay",
+    "category": "bands",
+    "params": {
+      "period": 21,
+      "mult": 2,
+      "smooth": 3
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 3,
+        "step": 1
+      },
+      "mult": {
+        "kind": "number",
+        "min": 0,
+        "step": 0.1
+      },
+      "smooth": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "upper",
+        "title": "Upper",
+        "kind": "line"
+      },
+      {
+        "key": "middle",
+        "title": "Middle",
+        "kind": "line"
+      },
+      {
+        "key": "lower",
+        "title": "Lower",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "gmma",
+    "name": "Guppy Multiple Moving Average",
+    "shortName": "GMMA",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "s3",
+        "title": "EMA 3",
+        "kind": "line"
+      },
+      {
+        "key": "s5",
+        "title": "EMA 5",
+        "kind": "line"
+      },
+      {
+        "key": "s8",
+        "title": "EMA 8",
+        "kind": "line"
+      },
+      {
+        "key": "s10",
+        "title": "EMA 10",
+        "kind": "line"
+      },
+      {
+        "key": "s12",
+        "title": "EMA 12",
+        "kind": "line"
+      },
+      {
+        "key": "s15",
+        "title": "EMA 15",
+        "kind": "line"
+      },
+      {
+        "key": "l30",
+        "title": "EMA 30",
+        "kind": "line"
+      },
+      {
+        "key": "l35",
+        "title": "EMA 35",
+        "kind": "line"
+      },
+      {
+        "key": "l40",
+        "title": "EMA 40",
+        "kind": "line"
+      },
+      {
+        "key": "l45",
+        "title": "EMA 45",
+        "kind": "line"
+      },
+      {
+        "key": "l50",
+        "title": "EMA 50",
+        "kind": "line"
+      },
+      {
+        "key": "l60",
+        "title": "EMA 60",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "maribbon",
+    "name": "Moving Average Ribbon",
+    "shortName": "MA Ribbon",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "ma1": 20,
+      "ma2": 50,
+      "ma3": 100,
+      "ma4": 200,
+      "exponential": 0
+    },
+    "inputs": {
+      "ma1": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "ma2": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "ma3": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "ma4": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "exponential": {
+        "kind": "int",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "ma1",
+        "title": "MA 1",
+        "kind": "line"
+      },
+      {
+        "key": "ma2",
+        "title": "MA 2",
+        "kind": "line"
+      },
+      {
+        "key": "ma3",
+        "title": "MA 3",
+        "kind": "line"
+      },
+      {
+        "key": "ma4",
+        "title": "MA 4",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "avgprice",
+    "name": "Average Price",
+    "shortName": "OHLC4",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "Average",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "medprice",
+    "name": "Median Price",
+    "shortName": "HL2",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "Median",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "typprice",
+    "name": "Typical Price",
+    "shortName": "HLC3",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "Typical",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "machannel",
+    "name": "Moving Average Channel",
+    "shortName": "MA Channel",
+    "placement": "overlay",
+    "category": "bands",
+    "params": {
+      "upperLength": 20,
+      "lowerLength": 20,
+      "upperOffset": 0,
+      "lowerOffset": 0
+    },
+    "inputs": {
+      "upperLength": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "lowerLength": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "upperOffset": {
+        "kind": "int",
+        "min": -500,
+        "max": 500,
+        "step": 1
+      },
+      "lowerOffset": {
+        "kind": "int",
+        "min": -500,
+        "max": 500,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "upper",
+        "title": "Upper",
+        "kind": "line"
+      },
+      {
+        "key": "lower",
+        "title": "Lower",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "hamming",
+    "name": "Moving Average Hamming",
+    "shortName": "HMA (Hamming)",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 10,
+      "source": "close"
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "max": 500,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "MA",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "madouble",
+    "name": "Moving Average Double",
+    "shortName": "MA x2",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "first": 20,
+      "second": 50,
+      "type": "sma",
+      "source": "close"
+    },
+    "inputs": {
+      "first": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "second": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "type": {
+        "kind": "choice",
+        "options": [
+          "sma",
+          "ema",
+          "wma"
+        ]
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "ma1",
+        "title": "MA 1",
+        "kind": "line"
+      },
+      {
+        "key": "ma2",
+        "title": "MA 2",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "matriple",
+    "name": "Moving Average Triple",
+    "shortName": "MA x3",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "first": 10,
+      "second": 20,
+      "third": 50,
+      "type": "sma",
+      "source": "close"
+    },
+    "inputs": {
+      "first": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "second": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "third": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "type": {
+        "kind": "choice",
+        "options": [
+          "sma",
+          "ema",
+          "wma"
+        ]
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "ma1",
+        "title": "MA 1",
+        "kind": "line"
+      },
+      {
+        "key": "ma2",
+        "title": "MA 2",
+        "kind": "line"
+      },
+      {
+        "key": "ma3",
+        "title": "MA 3",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "volindex",
+    "name": "Volatility Index",
+    "shortName": "VI",
+    "placement": "overlay",
+    "category": "trend",
+    "params": {
+      "period": 7,
+      "mult": 3
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "mult": {
+        "kind": "number",
+        "label": "ATR multiple",
+        "min": 0.1,
+        "step": 0.1
+      }
+    },
+    "plots": [
+      {
+        "key": "sar",
+        "title": "Stop",
+        "kind": "dots"
+      }
+    ]
+  },
+  {
+    "id": "asi",
+    "name": "Accumulative Swing Index",
+    "shortName": "ASI",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "limit": 10
+    },
+    "inputs": {
+      "limit": {
+        "kind": "number",
+        "label": "Limit move",
+        "min": 0.0001,
+        "step": 0.1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "ASI",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "zero": true
+    }
+  },
+  {
+    "id": "advdecline",
+    "name": "Advance/Decline",
+    "shortName": "A/D Ratio",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "length": 10
+    },
+    "inputs": {
+      "length": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Ratio",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0
+    }
+  },
+  {
+    "id": "majority",
+    "name": "Majority Rule",
+    "shortName": "Majority",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Majority",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      50
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "chopzone",
+    "name": "Chop Zone",
+    "shortName": "Chop Zone",
+    "placement": "panel",
+    "category": "trend",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "angle",
+        "title": "Angle",
+        "kind": "histogram"
+      }
+    ],
+    "scale": {
+      "zero": true
+    }
+  },
+  {
+    "id": "smiergodic",
+    "name": "SMI Ergodic",
+    "shortName": "SMIIO",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "short": 5,
+      "long": 20,
+      "signal": 5,
+      "source": "close"
+    },
+    "inputs": {
+      "short": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "long": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "oscillator",
+        "title": "Oscillator",
+        "kind": "histogram"
+      },
+      {
+        "key": "indicator",
+        "title": "Indicator",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "zero": true
+    }
+  },
+  {
+    "id": "po",
+    "name": "Price Oscillator",
+    "shortName": "PO",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "short": 10,
+      "long": 21,
+      "source": "close"
+    },
+    "inputs": {
+      "short": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "long": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "source": {
+        "kind": "source"
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "PO",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "zero": true
+    }
+  },
+  {
+    "id": "volohlc",
+    "name": "Volatility O-H-L-C",
+    "shortName": "Vol OHLC",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 10,
+      "annual": 365
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "annual": {
+        "kind": "number",
+        "label": "Bars per year",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Volatility",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0
+    }
+  },
+  {
+    "id": "volzt",
+    "name": "Volatility Zero Trend Close-to-Close",
+    "shortName": "Vol ZT",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 10,
+      "annual": 365
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "annual": {
+        "kind": "number",
+        "label": "Bars per year",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Volatility",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0
+    }
+  },
+  {
+    "id": "psy",
+    "name": "Psychological Line",
+    "shortName": "PSY",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 10
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "PSY",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      25,
+      75
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "newpsy",
+    "name": "New Psychological Line",
+    "shortName": "New PSY",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 10
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "New PSY",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      -50,
+      0,
+      50
+    ],
+    "scale": {
+      "min": -100,
+      "max": 100
+    }
+  },
+  {
+    "id": "vr",
+    "name": "Volume Ratio",
+    "shortName": "VR",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "period": 20
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "VR",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      70,
+      150,
+      450
+    ]
+  },
+  {
+    "id": "abratio",
+    "name": "AB Ratio",
+    "shortName": "AB Ratio",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 26
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "a",
+        "title": "A",
+        "kind": "line"
+      },
+      {
+        "key": "b",
+        "title": "B",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      100
+    ]
+  },
+  {
+    "id": "sonar",
+    "name": "Sonar",
+    "shortName": "Sonar",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 20,
+      "lookback": 9,
+      "signal": 9
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "lookback": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "sonar",
+        "title": "Sonar",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "sigma",
+    "name": "Sigma",
+    "shortName": "Sigma",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {
+      "period": 20
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Sigma",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      -2,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "vhf",
+    "name": "Vertical Horizontal Filter",
+    "shortName": "VHF",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 28
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "VHF",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "rsquared",
+    "name": "R-Squared",
+    "shortName": "R²",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "R²",
+        "kind": "line"
+      }
+    ],
+    "scale": {
+      "min": 0,
+      "max": 1
+    }
+  },
+  {
+    "id": "rwi",
+    "name": "Random Walk Index",
+    "shortName": "RWI",
+    "placement": "panel",
+    "category": "trend",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "high",
+        "title": "RWI High",
+        "kind": "line"
+      },
+      {
+        "key": "low",
+        "title": "RWI Low",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      1
+    ]
+  },
+  {
+    "id": "nvi",
+    "name": "Negative Volume Index",
+    "shortName": "NVI",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "signal": 255
+    },
+    "inputs": {
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "NVI",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "pvi",
+    "name": "Positive Volume Index",
+    "shortName": "PVI",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "signal": 255
+    },
+    "inputs": {
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "PVI",
+        "kind": "line"
+      },
+      {
+        "key": "signal",
+        "title": "Signal",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "tr",
+    "name": "True Range",
+    "shortName": "TR",
+    "placement": "panel",
+    "category": "volatility",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "TR",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "iii",
+    "name": "Intraday Intensity",
+    "shortName": "III",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "period": 21
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "III %",
+        "kind": "histogram"
+      }
+    ],
+    "levels": [
+      0
+    ],
+    "scale": {
+      "zero": true
+    }
+  },
+  {
+    "id": "volpct",
+    "name": "Volume vs Average",
+    "shortName": "Vol %",
+    "placement": "panel",
+    "category": "volume",
+    "params": {
+      "period": 20
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Vol %",
+        "kind": "histogram"
+      }
+    ],
+    "levels": [
+      0
+    ],
+    "scale": {
+      "zero": true
+    }
+  },
+  {
+    "id": "volchange",
+    "name": "Volume Change",
+    "shortName": "Vol Δ",
+    "placement": "panel",
+    "category": "volume",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "Volume",
+        "kind": "histogram"
+      }
+    ],
+    "scale": {
+      "zero": true
+    }
+  },
+  {
+    "id": "tradevalue",
+    "name": "Trade Value",
+    "shortName": "Value",
+    "placement": "panel",
+    "category": "volume",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "Value",
+        "kind": "histogram"
+      }
+    ],
+    "scale": {
+      "zero": true
+    }
+  },
+  {
+    "id": "binarywave",
+    "name": "Binary Wave",
+    "shortName": "Binary Wave",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "ma": 20,
+      "fast": 12,
+      "slow": 26,
+      "signal": 9,
+      "roc": 12,
+      "stoch": 14
+    },
+    "inputs": {
+      "ma": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "fast": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "slow": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "signal": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "roc": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "stoch": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "Wave",
+        "kind": "step"
+      }
+    ],
+    "levels": [
+      0
+    ],
+    "scale": {
+      "min": -4,
+      "max": 4
+    }
+  },
+  {
+    "id": "sroc",
+    "name": "Smoothed Rate of Change",
+    "shortName": "S-ROC",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "ema": 13,
+      "roc": 21
+    },
+    "inputs": {
+      "ema": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "roc": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "S-ROC",
+        "kind": "line"
+      }
+    ],
+    "levels": [
+      0
+    ]
+  },
+  {
+    "id": "tsf",
+    "name": "Time Series Forecast",
+    "shortName": "TSF",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "period": 14
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "TSF",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "wclose",
+    "name": "Weighted Close",
+    "shortName": "HLCC4",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "value",
+        "title": "Weighted",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "demark",
+    "name": "DeMark Projected Range",
+    "shortName": "DeMark",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {},
+    "inputs": {},
+    "plots": [
+      {
+        "key": "high",
+        "title": "Projected high",
+        "kind": "step"
+      },
+      {
+        "key": "low",
+        "title": "Projected low",
+        "kind": "step"
+      }
+    ]
+  },
+  {
+    "id": "rainbow",
+    "name": "Moving Average Rainbow",
+    "shortName": "Rainbow",
+    "placement": "overlay",
+    "category": "movingAverages",
+    "params": {
+      "first": 10,
+      "step": 10,
+      "count": 10,
+      "exponential": 0
+    },
+    "inputs": {
+      "first": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "step": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "count": {
+        "kind": "int",
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      "exponential": {
+        "kind": "int",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "ma1",
+        "title": "MA 1",
+        "kind": "line"
+      },
+      {
+        "key": "ma2",
+        "title": "MA 2",
+        "kind": "line"
+      },
+      {
+        "key": "ma3",
+        "title": "MA 3",
+        "kind": "line"
+      },
+      {
+        "key": "ma4",
+        "title": "MA 4",
+        "kind": "line"
+      },
+      {
+        "key": "ma5",
+        "title": "MA 5",
+        "kind": "line"
+      },
+      {
+        "key": "ma6",
+        "title": "MA 6",
+        "kind": "line"
+      },
+      {
+        "key": "ma7",
+        "title": "MA 7",
+        "kind": "line"
+      },
+      {
+        "key": "ma8",
+        "title": "MA 8",
+        "kind": "line"
+      },
+      {
+        "key": "ma9",
+        "title": "MA 9",
+        "kind": "line"
+      },
+      {
+        "key": "ma10",
+        "title": "MA 10",
+        "kind": "line"
+      },
+      {
+        "key": "ma11",
+        "title": "MA 11",
+        "kind": "line"
+      },
+      {
+        "key": "ma12",
+        "title": "MA 12",
+        "kind": "line"
+      },
+      {
+        "key": "ma13",
+        "title": "MA 13",
+        "kind": "line"
+      },
+      {
+        "key": "ma14",
+        "title": "MA 14",
+        "kind": "line"
+      },
+      {
+        "key": "ma15",
+        "title": "MA 15",
+        "kind": "line"
+      },
+      {
+        "key": "ma16",
+        "title": "MA 16",
+        "kind": "line"
+      },
+      {
+        "key": "ma17",
+        "title": "MA 17",
+        "kind": "line"
+      },
+      {
+        "key": "ma18",
+        "title": "MA 18",
+        "kind": "line"
+      },
+      {
+        "key": "ma19",
+        "title": "MA 19",
+        "kind": "line"
+      },
+      {
+        "key": "ma20",
+        "title": "MA 20",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "candlepatterns",
+    "name": "Candlestick Patterns",
+    "shortName": "Patterns",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {
+      "trendPeriod": 10,
+      "reversal": 1,
+      "continuation": 1,
+      "indecision": 0
+    },
+    "inputs": {
+      "trendPeriod": {
+        "kind": "int",
+        "min": 2,
+        "step": 1
+      },
+      "reversal": {
+        "kind": "int",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      },
+      "continuation": {
+        "kind": "int",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      },
+      "indecision": {
+        "kind": "int",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "bull",
+        "title": "Bullish",
+        "kind": "dots"
+      },
+      {
+        "key": "bear",
+        "title": "Bearish",
+        "kind": "dots"
+      },
+      {
+        "key": "neutral",
+        "title": "Indecision",
+        "kind": "dots"
+      }
+    ]
+  },
+  {
+    "id": "fvg",
+    "name": "Fair Value Gaps",
+    "shortName": "FVG",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {
+      "minPercent": 0,
+      "showFilled": 0
+    },
+    "inputs": {
+      "minPercent": {
+        "kind": "number",
+        "min": 0,
+        "step": 0.05
+      },
+      "showFilled": {
+        "kind": "int",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "bull",
+        "title": "Bullish top",
+        "kind": "line"
+      },
+      {
+        "key": "bullLow",
+        "title": "Bullish bottom",
+        "kind": "line"
+      },
+      {
+        "key": "bear",
+        "title": "Bearish top",
+        "kind": "line"
+      },
+      {
+        "key": "bearLow",
+        "title": "Bearish bottom",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "rsidiv",
+    "name": "RSI Divergence",
+    "shortName": "RSI Div",
+    "placement": "panel",
+    "category": "oscillators",
+    "params": {
+      "period": 14,
+      "left": 5,
+      "right": 5,
+      "minBars": 5,
+      "maxBars": 60,
+      "hidden": 0
+    },
+    "inputs": {
+      "period": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "left": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "right": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "minBars": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "maxBars": {
+        "kind": "int",
+        "min": 1,
+        "step": 1
+      },
+      "hidden": {
+        "kind": "int",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "value",
+        "title": "RSI",
+        "kind": "line"
+      },
+      {
+        "key": "bull",
+        "title": "Bullish",
+        "kind": "markers"
+      },
+      {
+        "key": "bear",
+        "title": "Bearish",
+        "kind": "markers"
+      }
+    ],
+    "levels": [
+      30,
+      70
+    ],
+    "scale": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "id": "svp",
+    "name": "Session Volume Profile",
+    "shortName": "SVP",
+    "placement": "overlay",
+    "category": "volume",
+    "params": {
+      "rows": 24,
+      "valueArea": 70
+    },
+    "inputs": {
+      "rows": {
+        "kind": "int",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      },
+      "valueArea": {
+        "kind": "number",
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "poc",
+        "title": "POC",
+        "kind": "line"
+      },
+      {
+        "key": "vah",
+        "title": "VAH",
+        "kind": "line"
+      },
+      {
+        "key": "val",
+        "title": "VAL",
+        "kind": "line"
+      }
+    ]
+  },
+  {
+    "id": "orderblocks",
+    "name": "Order Blocks",
+    "shortName": "OB",
+    "placement": "overlay",
+    "category": "patterns",
+    "params": {
+      "length": 5,
+      "showBroken": 0,
+      "count": 5
+    },
+    "inputs": {
+      "length": {
+        "kind": "int",
+        "min": 1,
+        "max": 50,
+        "step": 1
+      },
+      "showBroken": {
+        "kind": "int",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      },
+      "count": {
+        "kind": "int",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    },
+    "plots": [
+      {
+        "key": "bull",
+        "title": "Bullish top",
+        "kind": "line"
+      },
+      {
+        "key": "bullLow",
+        "title": "Bullish bottom",
+        "kind": "line"
+      },
+      {
+        "key": "bear",
+        "title": "Bearish top",
+        "kind": "line"
+      },
+      {
+        "key": "bearLow",
+        "title": "Bearish bottom",
+        "kind": "line"
+      }
+    ]
+  }
+]

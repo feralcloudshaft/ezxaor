@@ -1,0 +1,48 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+*.tsbuildinfo
+.tmp/
+.svelte-kit/
+demo/build/
+/docs/
+
+# Local agent config
+.claude/
+
+# Third-party reference source (proprietary, never commit/distribute)
+/no-commit/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Coverage
+coverage/
+.nyc_output/
+# Agent skill example check (scripts/check-skill-examples.mjs)
+skills/tradecanvas/.check/
+
+# Eval runs: transcripts and answers (summaries worth keeping are copied out by hand)
+evals/results/
